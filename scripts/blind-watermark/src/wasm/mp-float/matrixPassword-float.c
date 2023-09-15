@@ -6,7 +6,7 @@
 #include "./methods/dct-float.c"
 #include <emscripten/emscripten.h>
 
-//emcc -o matrixPassword.html matrixPassword.c -s EXPORTED_FUNCTIONS="['_main', '_free', '_malloc']"
+//emcc -o matrixPassword-float.html matrixPassword-float.c -s EXPORTED_FUNCTIONS="['_main', '_free', '_malloc']"
 
 float** squareMatrixDot(float **a, float ** b, int length) {
     float **result = Make2DArray(length, length);
@@ -54,7 +54,7 @@ float mixRobust (float data, int robust, int noise) {
     return (floor(data / robust) + 0.25 + 0.5 * noise) * robust;
 }
 
-float* EMSCRIPTEN_KEEPALIVE encode(float *signal, int length, int password, int d1, int d2) {
+float* encode(float *signal, int length, int password, int d1, int d2) {
 //float* encode(float *signal, int length, int password) {
 
     // dct
@@ -138,6 +138,28 @@ int *EMSCRIPTEN_KEEPALIVE free_buf(void* buf) {
 //int * free_buf(void* buf) {
     free(buf);
     return 0;
+}
+
+float* EMSCRIPTEN_KEEPALIVE encodeTrans(float *dataPtr, int dataLength, float *wmPtr, int wmLength, int blockShape, int d1, int d2) {
+    int encodeDataLength = blockShape * blockShape; // 一次 encode 长度
+    float *resData = malloc(sizeof (float) * dataLength);
+    float *encodeData = malloc(sizeof (float) * encodeDataLength);
+    int roundIndex = 0;
+    for (int i = 0; i <= dataLength; i ++) {
+        int index = i % encodeDataLength;
+        if (i != 0 && index == 0) {
+            int password = wmPtr[roundIndex % wmLength];
+            float *encodeRes = encode(encodeData, blockShape, password, d1, d2);
+            for (int j = 0; j < encodeDataLength; j++) {
+                resData[roundIndex * encodeDataLength + j] = encodeRes[j];
+            }
+            free(encodeRes);
+            roundIndex++;
+        }
+        encodeData[index] = dataPtr[i];
+    }
+    free(encodeData);
+    return resData;
 }
 
 int main() {

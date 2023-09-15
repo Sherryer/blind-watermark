@@ -1,4 +1,3 @@
-// const mix = require('./mixWm');
 const mix = require('./mixWmWasm');
 const Worker = require('./mixWm.worker.js');
 
@@ -12,17 +11,8 @@ const createPromiseCallback = () => {
     return [promise, callback]
 };
 
-const workerMix = (arg) => {
-    let {
-        heightChannel,
-        lowChannel,
-        type,
-    } = arg;
-
-    if (type ===  'node' || !window.Worker) {
-        return mix(arg)
-    }
-
+const mixByWorker = (arg) => {
+    const { lowChannel, heightChannel } = arg;
     let returmPromiseList = [];
 
     lowChannel.forEach((channel, index) => {
@@ -38,8 +28,22 @@ const workerMix = (arg) => {
             callback(event.data[0])
         };
     });
-
     return Promise.all(returmPromiseList)
+}
+
+const mixWatermark = (arg) => {
+    const {
+        type,
+    } = arg;
+
+    // return mix(arg);
+
+    // 在 node中 或者 没有 Worker 时直接 mix
+    if (type ===  'node' || !window.Worker) {
+        return mix(arg)
+    }
+    // 通过 webWorker mix
+    return mixByWorker(arg);
 };
 
-module.exports = workerMix;
+module.exports = mixWatermark;

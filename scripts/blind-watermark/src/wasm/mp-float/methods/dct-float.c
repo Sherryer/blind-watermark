@@ -9,7 +9,7 @@ void printArr(int length, float* signal) {
         for (int j = 0; j < length; ++j) {
             printf(" %4.32lf", signal[i*length + j]);
         }
-    }\
+    }
     printf("\n");
 }
 
