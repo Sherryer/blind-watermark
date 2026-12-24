@@ -1,100 +1,96 @@
-# blind-watermark
+# 盲水印
 
-给图片写入不易察觉的文字或二进制标识，输出 PNG。适合写入订单号、用户 ID 或图片编号。
+把订单号、用户 ID 这类短标识写进图片。写完后看起来仍是原图；之后只拿到这张图，也能把标识读回来。
 
-**提取只需要收到的图片。** 即使图片被裁剪、旋转、缩放或横向拉伸，也可以直接调用 `extract()`。不需要原图、原尺寸、水印长度或变形参数。
+[在线试一下](https://sherryer.github.io/blind-watermark/) · 图片只在你的浏览器里处理
 
-3.0 使用新格式，与 1.x 和 2.x 的图片不互通。已有图片请使用写入时的版本提取。
+![图片被裁掉一圈后，仍读出原来的文字](https://raw.githubusercontent.com/Sherryer/blind-watermark/master/docs/lab-crop.png)
 
-## 能恢复到什么程度？
+左边是写入后的图，右边只留下中间一块。文字仍然完整读出：`Sherry Watermark`。
 
-下面是 3.0 在 32 组 512×512 输入上写入 64 字节后，用同一个 `extract()` 盲读的结果。每次都要求长度和内容逐位一致：
+## 适合这些场景
 
-- 从不同位置截取 263×263 像素（只剩约 26% 的面积）：128/128。
-- 横向拉伸至 2 倍，纵向不变：29/32。再旋转 30°：29/32。
-- 旋转、等比缩放及组合裁剪，六组测试合计：186/192。
-- 模拟平面透视变形：120/128。变形后再压缩为 JPEG 90：94/128。
-- 裁至 384×384 后再压缩为 JPEG 90：23/32；JPEG 80：0/32。
+- 发出去的图，事后还能对上是哪一单、哪一个用户
+- 对方裁剪、旋转、缩放后再传回来，仍有机会读出标识
+- 网页和 Node 服务都能接入，写入用 `embed`，读取用 `extract`
 
-以上为软件测试，包含同图派生样本和合成图，不是对任意图片或手机拍屏的保证。尽量保留彩色 PNG，优先使用不超过 16 字节的短标识。转为灰度会消除水印信号，透明区域、强压缩、过小的截图也可能导致读取失败。
-
-## 速度参考
-
-Node.js 22.22.0、arm64、JS 引擎、64 字节，预热两次后取七次中位数：
-
-- 512×512：写入 1.63 ms，提取 1.10 ms。
-- 1920×1080：写入 11.77 ms，提取 3.25 ms。
-
-以上仅计 RGBA 像素计算，不含图片解码、PNG 编码或文件读写。提取的是未经变形的水印图，几何校正需要额外时间。可在仓库根目录执行 `npm run perf` 复测。
-
-## 安装
+## 三步接入
 
 ```sh
 npm install blind-watermark
 ```
 
-Node 还需要图片编解码库：
+在 Node 里还需要：
 
 ```sh
 npm install sharp
 ```
 
-需要 Node.js 22 或更新版本。浏览器需要支持 `createImageBitmap` 的现代环境。
-
-## Node
-
-```js
-import { readFile, writeFile } from 'node:fs/promises';
-import { embed, extract } from 'blind-watermark';
-
-const png = await embed(await readFile('origin.png'), 'Sherry Watermark');
-await writeFile('marked.png', png);
-
-const payload = await extract(png);
-console.log(payload.toString('utf8'));
-```
-
-`embed` 接受图片 Buffer 或本地路径，以及字符串或字节。字符串按 UTF-8 写入。`extract` 返回 Buffer。输出为 PNG。
-
-没有读到通过校验的完整内容时，`extract` 会抛出 `RangeError`，不会返回残缺内容。读取成功不代表能证明图片归属，重要标识请和业务记录核对。
-
-如需保密，请先自行加密，再把密文字节交给 `embed`。
-
-## 浏览器
-
 ```js
 import { embed, extract } from 'blind-watermark';
 
-const png = await embed(file, 'Sherry Watermark');
-const payload = await extract(png);
-console.log(new TextDecoder().decode(payload));
+const marked = await embed(image, 'ORDER-1024');
+const result = await extract(marked);
 ```
 
-`embed` 接受 `File`、`Blob`、`ImageData` 或带 RGBA 像素的对象，返回 PNG `Blob`。`extract` 返回 `Uint8Array`。
+浏览器里，`image` 可以是用户选中的文件，`marked` 是 PNG，`result` 是字节，用 `new TextDecoder().decode(result)` 转成文字。
 
-也可以显式使用入口：
+Node 里，`image` 可以是文件路径或 Buffer，`result.toString('utf8')` 就是写入的文字。
 
-```js
-import { embed, extract } from 'blind-watermark/browser';
-import { embed as embedNode, extract as extractNode } from 'blind-watermark/node';
-```
+读不出来时会直接报错，不会返回一段残缺内容。
 
-## 容量
+## 图片被处理后
 
-容量由图片短边决定，`capacity` 返回 **bit** 数：
+读取只需要当前这张图。不用原图，也不用告诉它图片被裁过、转过或缩过。
 
-- 不足 128 像素：不能写入。
-- 128–255 像素：最多 16 字节，例如 16 个 ASCII 字符或 5 个常用汉字。
-- 256 像素及以上：最多 64 字节，例如 64 个 ASCII 字符或 21 个常用汉字。更大的图片会增加重复副本。
+我们用多张图写入较长内容后直接读取，结果是：
+
+- 裁到只剩大约四分之一画面：都能读回
+- 旋转、缩放、拉伸：大多数能读回
+- 轻微透视变形：多数能读回
+- 裁剪后再做较强的 JPEG 压缩：经常失败
+
+请尽量保存彩色 PNG。标识越短越稳，建议 16 字节以内，例如一个订单号。
+
+这些是软件测试结果。手机拍屏、重度压缩、转成灰度，都可能读不出来。
+
+## 能写多长
+
+看图片短边：
+
+- 小于 128 像素：写不进去
+- 128 到 255 像素：最多 16 字节
+- 256 像素及以上：最多 64 字节
+
+16 字节大约是 16 个英文字母，或 5 个汉字。图更大时，同一段内容会重复写入，方便裁剪后读取。
+
+需要在写入前检查长度时：
 
 ```js
 import { capacity } from 'blind-watermark';
 
-const maxBytes = capacity(512, 512) / 8; // 64
-const usedBytes = new TextEncoder().encode('盲水印测试A').byteLength; // 16
+capacity(512, 512) / 8; // 最多 64 字节
 ```
 
-## 选项
+## 速度
 
-- `engine`: `'wasm'`（默认）或 `'js'`。两者可以互相读取。浏览器默认模式需要打包工具能加载 `watermark.wasm`，也可以传入 `{ engine: 'js' }`。
-- `fastPng`: `true` 时使用更快、体积更大的 PNG 编码
+普通尺寸很快。下面只计算写入和读取本身：
+
+- 512×512：大约 2 毫秒写入，1 毫秒读取
+- 1920×1080：大约 12 毫秒写入，3 毫秒读取
+
+实际耗时还会加上打开图片和保存 PNG 的时间。图片被裁剪、旋转后再读取，会多花一些校正时间。
+
+## 使用前知道这几件事
+
+- 请保留颜色。转成黑白后，标识会消失。
+- 读取成功，说明从图里取出了这段文字。它本身不能证明图片归属，重要业务请再和自己的记录核对。
+- 内容需要保密时，先自行加密，再写入密文。
+- 当前是 3.0 格式。用 1.x 或 2.x 写入的旧图，需要用当时的版本读取。
+
+## 环境
+
+- Node.js 22 及以上
+- 支持现代图片接口的浏览器
+
+默认配置已经够用。如果打包工具加载不了 WASM，写入和读取时传入 `{ engine: 'js' }` 即可。

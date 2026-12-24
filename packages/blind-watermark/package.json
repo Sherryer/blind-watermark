@@ -7,6 +7,7 @@
   "description": "Blind image watermarking for browsers and Node.js. Extraction does not need the original image.",
   "license": "ISC",
   "author": "Sherry",
+  "homepage": "https://sherryer.github.io/blind-watermark/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Sherryer/blind-watermark.git"

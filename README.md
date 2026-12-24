@@ -44,7 +44,7 @@ npm run preview:pages
 
 1. 在 [Settings → Pages](https://github.com/Sherryer/blind-watermark/settings/pages) 的 **Build and deployment → Source** 选择 **GitHub Actions**。
 2. 将工作流及配套的 3.0 核心、示例和依赖变更推送到 `master`。后续相关文件更新会自动构建、测试并部署，也可在 [Actions → Watermark Lab Pages](https://github.com/Sherryer/blind-watermark/actions/workflows/pages.yml) 手动运行。
-3. 部署成功后使用 Actions 输出的地址。默认地址为 `https://sherryer.github.io/blind-watermark/`。
+3. 部署成功后使用 Actions 输出的地址。当前体验页：`https://sherryer.github.io/blind-watermark/`。
 
 工作流只上传 `examples/web/dist/`，不用提交构建产物，也不会触发 npm 发包。
 
