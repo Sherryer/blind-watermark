@@ -24,6 +24,9 @@ build/
 test/
 opencv/
 blindWaterMarkOutput/
+.venv/
+__pycache__/
+/artifacts/
 
 public/build
 public/external
