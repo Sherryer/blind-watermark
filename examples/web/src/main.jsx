@@ -1,12 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  Activity, ArrowDownToLine, Check, Cpu, FileImage, Maximize2, Play, ScanLine,
-  ShieldCheck, SlidersHorizontal, Upload, Waves, X,
+  Activity, CheckCircle2, ChevronDown, Crop, Expand, Github, Grid2x2, ImageDown,
+  MoveHorizontal, Play, RotateCw, ScanLine, ShieldCheck, SlidersHorizontal, Square,
+  Sun, Waves, X, XCircle, Blend, Dices,
 } from 'lucide-react';
 import { capacity } from '@watermark/core';
-import sample from '../../../originBig.png?url';
-import { decode, effects, encode, errors } from './experiment.js';
+import sample from '../../../tools/examplePic.jpeg?url';
+import large from '../../../originBig.png?url';
+import Preview from './Preview.jsx';
+import { comparisonView, decode, effects, encode, errors } from './experiment.js';
 import './style.css';
 
 const ms = n => `${n.toFixed(1)} ms`;
@@ -17,16 +20,8 @@ const stages = {
   core: '水印计算', write: '写回画布', png: '编码 PNG',
 };
 
-function useBlobURL(blob) {
-  const [url, set] = useState('');
-  useEffect(() => {
-    if (!blob) return;
-    const next = URL.createObjectURL(blob);
-    set(next);
-    return () => URL.revokeObjectURL(next);
-  }, [blob]);
-  return blob ? url : '';
-}
+const icons = { crop: Crop, rotate: RotateCw, scale: Expand, stretch: MoveHorizontal, jpeg: ImageDown,
+  light: Sun, mask: Square, mosaic: Grid2x2, blur: Blend, noise: Dices };
 
 function Tabs({ choices, value, onChange, disabled }) {
   return <div className="tabs">{Object.entries(choices).map(([id, label]) =>
@@ -37,17 +32,22 @@ function Tabs({ choices, value, onChange, disabled }) {
 function Result({ result, reference }) {
   if (!result) return null;
   const { bits, engine, times } = result;
-  const count = reference ? errors(reference, bits) : null;
-  return <section className="result">
+  if (!times) return null;
+  const count = bits && reference?.length === bits.length ? errors(reference, bits) : null;
+  const failed = !bits || (reference && count !== 0);
+  const title = result.effect ? '干扰后' : reference ? '写入后' : '';
+  return <section className={`result ${failed ? 'failed' : ''}`} role="status">
     <div className="line">
-      <strong className={count ? 'bad' : 'good'}>
-        {count === null ? '提取结果 · 未验证' : count ? '回读有误' : <><Check /> 完整还原</>}
-      </strong>
-      <small>{engines[engine]} · 提取 {ms(times.extract)}</small>
+      <strong>{failed ? <XCircle /> : <CheckCircle2 />}{title}
+        {failed ? '未能完整还原' : reference ? '完整还原' : '提取结果 · 未验证'}</strong>
+      <small>{engines[engine]} · {result.effect && `干扰 ${ms(times.disturb)} · `}提取 {ms(times.extract)}</small>
     </div>
-    <output>{decode(bits)}</output>
-    {reference && <small>误码 {count} / {bits.length} bit · BER {(count / bits.length * 100).toFixed(2)}%</small>}
-    <details><summary>查看原始 bit</summary><code>{bits.join('')}</code></details>
+    {!failed && <div className="line decoded">
+      <output>{decode(bits)}</output>
+      <details><summary>{reference ? `误码 ${count} / ${bits.length} bit · BER 0%` : `${bits.length} bit`}</summary>
+        <code>{bits.join('')}</code></details>
+    </div>}
+    {failed && <p>{result.effect ? '可下载干扰图检查，或减弱干扰后重试。' : '没有读到与写入内容一致的完整水印。'}</p>}
   </section>;
 }
 
@@ -83,8 +83,8 @@ function Lab() {
   const [test, setTest] = useState(null);
   const [view, setView] = useState('source');
   const [runs, setRuns] = useState([]);
-  const [effect, setEffect] = useState({ type: 'jpeg', value: 75 });
-  const file = useRef(null);
+  const [effect, setEffect] = useState({ type: 'mosaic', value: effects.mosaic.initial });
+  const preview = useRef(null);
   const worker = useRef(null);
   const loadId = useRef(0);
   const embed = mode === 'embed';
@@ -92,8 +92,8 @@ function Lab() {
   const n = bits.length;
   const capacityBits = input ? capacity(input.width, input.height) : 0;
   const valid = embed ? n > 0 && n <= capacityBits : !!input;
-  const shown = { source: input?.blob, marked, test: test?.disturbed }[view];
-  const url = useBlobURL(shown);
+  const showTest = test && ['test', 'wipe', 'pair'].includes(view);
+  const changed = test && (test.effect.type !== effect.type || test.effect.value !== effect.value);
   const selected = effects[effect.type];
 
   function reset(keepRuns = false) {
@@ -105,24 +105,27 @@ function Lab() {
     if (!keepRuns) setRuns([]);
   }
 
-  async function open(blob) {
+  async function open(file = 'small') {
     if (busy) return;
     const id = ++loadId.current;
     reset();
     setInput(null);
     try {
-      if (!blob) {
-        const response = await fetch(sample);
+      const preset = typeof file === 'string' ? file : null;
+      let blob = file;
+      if (preset) {
+        const response = await fetch(preset === 'large' ? large : sample);
         if (!response.ok) throw new Error();
         blob = await response.blob();
       }
       const bitmap = await createImageBitmap(blob);
       if (id === loadId.current) {
-        setInput({ blob, name: blob.name || 'originBig.png', width: bitmap.width, height: bitmap.height });
+        setInput({ blob, sample: preset, name: blob.name || (preset === 'large' ? 'originBig.png' : 'examplePic.jpeg'),
+          width: bitmap.width, height: bitmap.height });
       }
       bitmap.close();
     } catch {
-      if (id === loadId.current) setError('无法读取图片，请选择可解码的 PNG、JPEG 或 WebP 文件。');
+      if (id === loadId.current) setError('无法读取图片，请使用支持 createImageBitmap 的浏览器并选择 PNG、JPEG 或 WebP 文件。');
     }
   }
 
@@ -139,11 +142,14 @@ function Lab() {
   }
 
   function run(action) {
-    const attack = action === 'disturb';
-    if (busy || !valid || (attack && !marked)) return;
+    if (busy || !valid) return;
+    const requestedTest = action === 'disturb';
+    let attack = requestedTest && !!marked;
+    let pngSource = marked;
     if (!attack) reset(true);
-    else { setView('marked'); setTest(null); setError(''); }
-    setBusy(attack ? '干扰并提取中' : embed ? '正在生成 PNG' : '提取中');
+    else setError('');
+    setBusy(attack ? '正在生成干扰图' : embed ? '正在生成 PNG' : '提取中');
+    if (window.matchMedia('(max-width: 900px)').matches) preview.current.scrollIntoView({ block: 'start' });
     const start = performance.now();
     try {
       worker.current ??= new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
@@ -157,111 +163,115 @@ function Lab() {
           const key = `${engines[engine]} · ${data.count} 线程 · ${png === 'fast' ? '快速' : '标准'}`;
           const record = { key, total, times: data.times, size: size(data.blob) };
           setRuns(prev => [record, ...prev.filter(item => item.key !== key)]);
+          pngSource = data.blob;
           setMarked(data.blob);
           setView('marked');
           setBusy('正在回读 PNG');
           return;
         }
-        if (attack) {
+        if (data.phase === 'disturbed') {
           setTest({ ...data, engine, effect });
-          setView('test');
+          setView(comparisonView(effect.type));
+          setBusy('正在从干扰图提取');
+          return;
+        }
+        if (attack) {
+          setTest(current => ({ ...current, ...data }));
         } else {
           setClean({ ...data, engine });
           if (data.metrics) {
-            const quality = `${data.metrics.psnr.toFixed(2)} dB · ${errors(bits, data.bits)} 位误码`;
+            const quality = `${data.metrics.psnr.toFixed(2)} dB · ${bits.length === data.bits.length
+              ? `${errors(bits, data.bits)} 位误码` : '长度不一致'}`;
             setRuns(([latest, ...others]) => [{ ...latest, quality }, ...others]);
+          }
+          if (requestedTest) {
+            attack = true;
+            setBusy('正在生成干扰图');
+            thread.postMessage({ action: 'disturb', engine, source: pngSource, effect });
+            return;
           }
         }
         setBusy('');
       };
-      thread.postMessage({ action, engine, source: attack ? marked : input.blob,
-        bits: action === 'embed' ? bits : undefined, effect,
+      thread.postMessage({ action: attack ? 'disturb' : mode, engine, source: attack ? marked : input.blob,
+        bits: !attack && embed ? bits : undefined, effect,
         parallel: parallel === 'auto', fast: png === 'fast' });
     } catch (e) { stop(e.message); }
   }
 
   return <>
     <header><div className="wrap line">
-      <h1><span><Waves /></span>盲水印实验室</h1>
-      <div className="line"><small>二维 Haar &nbsp;/&nbsp; 4×4 SVD</small><strong className="local"><ShieldCheck /> 本地处理</strong></div>
+      <h1><span><Waves /></span>盲水印实验室 <small>v3.0</small></h1>
+      <div className="line"><strong className="local"><ShieldCheck /> 图片仅在本地处理</strong>
+        <a href="https://github.com/Sherryer/blind-watermark" target="_blank" rel="noreferrer"
+          aria-label="GitHub 仓库"><Github /></a>
+      </div>
     </div></header>
     <main className="wrap">
-      <div className="column">
-        <article className="preview" onDragOver={e => e.preventDefault()}
-          onDrop={e => { e.preventDefault(); if (e.dataTransfer.files[0]) open(e.dataTransfer.files[0]); }}>
-          <div className="line tools">
-            <h2><FileImage />{input?.name || '图片预览'}</h2>
-            <input hidden type="file" ref={file} accept="image/png,image/jpeg,image/webp"
-              onChange={e => { if (e.target.files[0]) open(e.target.files[0]); e.target.value = ''; }} />
-            {input?.blob.name && <button disabled={!!busy} onClick={() => open()}>示例大图</button>}
-            <button className="outline" disabled={!!busy} onClick={() => file.current.click()}><Upload /> 更换图片</button>
-          </div>
-          <div className="image">
-            {url ? <img src={url} alt={{ source: '输入原图', marked: '水印图', test: '干扰图' }[view]} /> : '拖放图片到这里'}
-            {url && <a href={url} className="expand" target="_blank" rel="noreferrer" title="新窗口查看原尺寸"><Maximize2 /></a>}
-          </div>
-          <div className="line">
-            <Tabs value={view} onChange={setView} choices={{ source: '原图', ...(marked && { marked: '水印图' }), ...(test && { test: '干扰图' }) }} />
-            {shown && <small>{input.width} × {input.height} · {size(shown)}</small>}
-            {view !== 'source' && <a className="link" href={url} download={`${view}.${shown.type === 'image/jpeg' ? 'jpg' : 'png'}`}><ArrowDownToLine /> 下载</a>}
-          </div>
-          {clean?.metrics && <div className="metrics">
+      <div className="viewer" ref={preview}>
+        <Preview input={input} marked={marked} test={test} view={view} onView={setView} busy={!!busy} onFile={open}>
+          {busy && <button className="progress" onClick={() => stop()}><X /> {busy} · 取消</button>}
+          {error && <p role="alert" className="bad">{error}</p>}
+          <Result result={showTest ? test : clean} reference={embed ? bits : null} />
+          {showTest && <div className="metrics">
+            <span>干扰方式 <b>{effects[test.effect.type].name} {test.effect.value}{effects[test.effect.type].unit}</b></span>
+            <span>尺寸 <b>{input.width} × {input.height} → {test.width} × {test.height}</b></span>
+            {test.effect.type === 'crop' && <span>保留面积 <b>{(test.width * test.height / input.width / input.height * 100).toFixed(1)}%</b></span>}
+          </div>}
+          {!showTest && clean?.metrics && <div className="metrics">
             <span>水印图 PSNR <b>{clean.metrics.psnr.toFixed(2)} dB</b></span>
             <span>像素改动 <b>{clean.metrics.coverage.toFixed(2)}%</b></span>
             <span>PNG 回读 <b>{ms(clean.times.decode + clean.times.extract)}</b></span>
           </div>}
-        </article>
-        {embed && <article className="effects">
-          <h2><SlidersHorizontal /> 干扰测试 <small>每次从无干扰的水印 PNG 开始</small></h2>
-          <div className="options">
-            {Object.entries(effects).map(([type, opt]) =>
-              <button key={type} disabled={!!busy} aria-pressed={type === effect.type}
-                onClick={() => setEffect({ type, value: opt.initial })}>{opt.name}</button>)}
-          </div>
-          <div className="line adjust">
-            <label htmlFor="level">{selected.label} <b>{effect.value}{selected.unit}</b></label>
-            <input id="level" type="range" disabled={!!busy} min={selected.min} max={selected.max} value={effect.value}
-              onChange={e => setEffect({ ...effect, value: +e.target.value })} />
-            <button className="outline" disabled={!marked || !!busy} onClick={() => run('disturb')}><ScanLine /> 干扰并提取</button>
-          </div>
-          {!marked && <p>生成水印图后即可测试。</p>}
-          {test && <>
-            <p>上次测试：{effects[test.effect.type].name} {test.effect.value}{effects[test.effect.type].unit} · 干扰处理 {ms(test.times.disturb)}</p>
-            <Result result={test} reference={bits} />
-          </>}
-        </article>}
+        </Preview>
       </div>
-      <div className="column">
+      <aside className="column">
         <article className="settings">
-          <h2><Cpu /> 实验设置</h2>
           <Tabs value={mode} disabled={!!busy} choices={{ embed: '嵌入并验证', extract: '仅提取' }}
             onChange={id => { if (mode !== id) { reset(); setMode(id); } }} />
-          <div className="controls">
-            <div><div className="label">执行引擎</div>
-              <Tabs value={engine} onChange={setEngine} disabled={!!busy} choices={{ js: 'JS', wasm: 'WASM' }} /></div>
-            {embed && <>
-              <div><div className="label">写入 Worker</div>
-                <Tabs value={parallel} onChange={setParallel} disabled={!!busy} choices={{ auto: '自动', single: '单个' }} /></div>
-              <div><div className="label">PNG 输出</div>
-                <Tabs value={png} onChange={setPng} disabled={!!busy} choices={{ standard: '标准', fast: '快速' }} /></div>
-            </>}
-          </div>
-          {embed && png === 'fast' && <p>快速 PNG 不压缩像素，文件更大，仍为无损格式。</p>}
           {embed ? <>
-            <label className="label line" htmlFor="payload">水印内容 <small>UTF-8 · {n} bit</small></label>
-            <textarea id="payload" rows="2" maxLength={16384} disabled={!!busy} value={text}
+            <label className="label line" htmlFor="payload">水印内容 <small>UTF-8 · {n / 8} / {capacityBits / 8} 字节</small></label>
+            <textarea id="payload" rows="2" maxLength={256} disabled={!!busy} value={text}
               onChange={e => { reset(); setText(e.target.value); }} />
-          </> : <p>提取只需选择图片。长度由水印图自己恢复。没有水印或长度头损坏时会报错，不能据此判定版权归属。</p>}
-          {input && embed && <p className={!valid ? 'bad' : ''}>容量 {capacityBits.toLocaleString()} bit
-            {valid ? ` · 当前 ${n.toLocaleString()} bit` : capacityBits ? ' · 内容过长' : ' · 图片太小，无法写入长度头'}</p>}
-          {input && !embed && <p>请选择写入后的水印图，或经过干扰后的版本。</p>}
-          {busy ? <button className="primary" onClick={() => stop()}><X /> {busy} · 取消</button> :
-            <button className="primary" disabled={!valid} onClick={() => run(mode)}><Play /> {embed ? '生成并验证水印' : '提取水印'}</button>}
-          {error && <p role="alert" className="bad">{error}</p>}
-          <Result result={clean} reference={embed ? bits : null} />
+            {input && !valid && <p className="bad">{!capacityBits ? '图片短边至少 128 像素' : n ? '内容过长' : '请输入水印内容'}</p>}
+          </> : <p>选择含 3.0 水印的图片，无需原图、内容长度或变形参数。不读取旧版水印。</p>}
+          <details className="advanced">
+            <summary><SlidersHorizontal />高级设置 <small>{engines[engine]}{embed && ` · ${parallel === 'auto' ? '自动并行' : '单线程'} · ${png === 'fast' ? '快速' : '标准'} PNG`}</small><ChevronDown /></summary>
+            <div className="controls">
+              <div><div className="label">执行引擎</div>
+                <Tabs value={engine} onChange={setEngine} disabled={!!busy} choices={{ js: 'JS', wasm: 'WASM' }} /></div>
+              {embed && <>
+                <div><div className="label">写入 Worker</div>
+                  <Tabs value={parallel} onChange={setParallel} disabled={!!busy} choices={{ auto: '自动', single: '单个' }} /></div>
+                <div><div className="label">PNG 输出</div>
+                  <Tabs value={png} onChange={setPng} disabled={!!busy} choices={{ standard: '标准', fast: '快速' }} /></div>
+              </>}
+            </div>
+            {embed && png === 'fast' && <p>快速 PNG 不压缩像素，文件更大，仍为无损格式。</p>}
+          </details>
+          <button className="primary" disabled={!!busy || !valid} onClick={() => run(mode)}><Play /> {embed ? '生成并验证水印' : '提取水印'}</button>
         </article>
-        {embed && <Timing runs={runs} />}
-      </div>
+        {embed && <article className="effects">
+          <h2><ScanLine /> 干扰测试</h2>
+          <div className="options">
+            {Object.entries(effects).map(([type, opt]) => {
+              const Icon = icons[type];
+              return <button key={type} disabled={!!busy} aria-pressed={type === effect.type}
+                onClick={() => setEffect({ type, value: opt.initial })}><Icon />{opt.name}</button>;
+            })}
+          </div>
+          <div className="adjust">
+            <label className="line" htmlFor="level">{selected.label} <b>{effect.value}{selected.unit}</b></label>
+            <input id="level" type="range" disabled={!!busy} min={selected.min} max={selected.max} value={effect.value}
+              onChange={e => setEffect({ ...effect, value: +e.target.value })} />
+          </div>
+          <button className="primary attack" disabled={!!busy || !valid} onClick={() => run('disturb')}>
+            <ScanLine />{marked ? '干扰并提取' : '一键生成并测试干扰'}
+          </button>
+          <p>{changed ? '参数已更改，重新测试后更新对比图。' : '每次从水印 PNG 开始，不叠加上次干扰。'}</p>
+        </article>}
+      </aside>
+      {embed && <Timing runs={runs} />}
     </main>
   </>;
 }

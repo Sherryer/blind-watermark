@@ -33,12 +33,12 @@ select{padding:6px;margin-right:16px}article{display:grid;grid-template-columns:
 figure{margin:0}figure div{position:relative;isolation:isolate}img{display:block;width:100%}figcaption{padding:6px 0}
 .diff .marked{position:absolute;inset:0;mix-blend-mode:difference}.diff figure:not(:first-child) div{filter:brightness(12)}
 </style>
-<h1>盲水印 · 一级二维 Haar / SVD 对照</h1>
+<h1>盲水印 3.0 · 色差与自动校正</h1>
 <p>${meta.images.length} 个输入 · ${meta.side} × ${meta.side} · ${meta.pattern} · 种子 ${meta.seeds.join(', ')}
  · Node ${meta.node} · Sharp ${meta.sharp} · <a href="results.json">原始结果</a></p>
 <h2>完整恢复次数 / 试验次数</h2>
 <section><table><tr><th>算法 · 载荷</th><th>平均 PSNR (dB)</th><th>平均 SSIM</th>${heads}</tr>${summary.join('')}</table></section>
-<p>仅当长度头校验通过且每一位均正确时计为成功。core / wasm 为 4×4（步长 32/18）。均测裸 bit。
+<p>仅当长度与正文逐位一致时计为成功。core / wasm 使用同一套 3.0 格式，均测裸 bit。
 画质比较写入后的 PNG 与原图，JPEG 为 4:2:0。各列独立处理，组合列除外。样本包含派生或合成图，比例不是总体成功率。</p>
 <h2>对照原图和写入后的 PNG</h2>
 <select aria-label="选择样本">${options.join('')}</select><label><input type="checkbox"> 显示差异 ×12（仅用于观察）</label>

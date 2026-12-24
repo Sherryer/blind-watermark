@@ -1,6 +1,9 @@
 {
   "name": "blind-watermark",
-  "version": "2.0.0",
+  "version": "3.0.0",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
   "description": "Blind image watermarking for browsers and Node.js. Extraction does not need the original image.",
   "license": "ISC",
   "author": "Sherry",
@@ -62,7 +65,7 @@
     }
   },
   "devDependencies": {
-    "@watermark/core": "2.0.0",
+    "@watermark/core": "3.0.0",
     "esbuild": "0.25.12",
     "sharp": "0.34.5",
     "@types/node": "22.19.3",

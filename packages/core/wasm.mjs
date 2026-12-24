@@ -1,4 +1,4 @@
-import { bindKernel } from './dist/index.js';
+import { bindKernel } from './dist/v3.js';
 import { instantiate } from './dist/watermark.js';
 
 // The caller supplies bytes, so the generated bindings need neither browser
@@ -13,8 +13,7 @@ export async function createWasmEngine(bytes) {
     finally { wasm.__collect(); }
   };
   return bindKernel({
-    embedPixels: frame(wasm.embedPixels),
-    readHeader: frame(wasm.readHeader),
-    readPayload: frame(wasm.readPayload),
+    writeFrame: frame(wasm.writeFrame),
+    readVotes: frame(wasm.readVotes),
   });
 }

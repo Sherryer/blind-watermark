@@ -1,7 +1,7 @@
 import { engineFor } from './engine.js';
 import { embedFrame, workerCount } from './parallel.js';
 import { fastPng } from './png.js';
-import { adjust, quality } from './experiment.js';
+import { adjust, geometry, quality } from './experiment.js';
 
 async function draw(blob) {
   const bitmap = await createImageBitmap(blob);
@@ -21,6 +21,21 @@ const pixels = ctx => ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height
 async function disturb(ctx, { type, value }) {
   const { canvas } = ctx;
   const { width, height } = canvas;
+  const size = geometry(width, height, type, value);
+  if (size) {
+    const output = new OffscreenCanvas(size.width, size.height);
+    const target = output.getContext('2d');
+    if (type === 'rotate') {
+      target.translate(size.width / 2, size.height / 2);
+      target.rotate(size.angle);
+      target.drawImage(canvas, -width / 2, -height / 2);
+    } else if (type === 'crop') {
+      target.drawImage(canvas, -Math.floor((width - size.width) / 2), -Math.floor((height - size.height) / 2));
+    } else {
+      target.drawImage(canvas, 0, 0, size.width, size.height);
+    }
+    return output.convertToBlob();
+  }
   switch (type) {
     case 'jpeg':
       ctx.globalCompositeOperation = 'destination-over';
@@ -98,10 +113,19 @@ async function run({ action, engine, source, bits, effect, parallel, fast }) {
   }
   const frame = pixels(await draw(source));
   lap('decode');
-  const result = api.extract(frame);
+  // Preview the exact encoded file we just decoded, even if blind reading
+  // takes a while or the packet cannot be recovered.
+  if (disturbed) self.postMessage({ phase: 'disturbed', disturbed, width: frame.width, height: frame.height });
+  let result;
+  try {
+    result = api.extract(frame);
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    if (!disturbed) throw new Error('未能读取完整的 3.0 水印');
+  }
   lap('extract');
   const metrics = original ? quality(original.data, frame.data) : undefined;
-  self.postMessage({ phase: 'done', times, bits: result.bits, metrics, disturbed }, [result.bits.buffer]);
+  self.postMessage({ phase: 'done', times, bits: result?.bits, metrics }, result ? [result.bits.buffer] : []);
 }
 
 self.onmessage = ({ data }) => {

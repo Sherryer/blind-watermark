@@ -10,6 +10,8 @@
     "build:core": "npm run build -w @watermark/core",
     "build:lib": "npm run build:core && npm run build -w blind-watermark",
     "build": "npm run build:lib && npm run build -w @watermark/web",
+    "build:pages": "npm run build:core && npm run build -w @watermark/web",
+    "preview:pages": "npm run preview -w @watermark/web",
     "test": "npm run build:lib && npm test -w @watermark/core -w blind-watermark -w @watermark/web -w @watermark/benchmark",
     "bench": "npm run build:core && npm run bench -w @watermark/benchmark --",
     "perf": "npm run build:core && npm run perf -w @watermark/benchmark",

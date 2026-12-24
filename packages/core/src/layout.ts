@@ -64,12 +64,18 @@ function nearestFree(map: Int16Array, cols: i32, rows: i32, col: i32, row: i32):
 // Place 32 replicas of every header bit on a 8×4 grid, then take the nearest
 // free tile. The map depends only on image size, so extract can rebuild it.
 export function headerMap(width: i32, blocks: i32): Int16Array {
-  const cols = columns(width);
-  const rows = cols > 0 ? idiv(blocks, cols) : 0;
-  const header = headerBits(blocks);
   const map = new Int16Array(blocks);
   for (let i: i32 = 0; i < blocks; i++) map[i] = -1;
-  if (cols < 1 || rows < 1 || header < 1) return map;
+  const cols = columns(width);
+  if (cols > 0) placeHeader(map, cols, idiv(blocks, cols), null);
+  return map;
+}
+
+// Occupancy must start at -1. During crop search also record the sparse
+// bit-major list so the same scratch map can serve many candidate grids.
+export function placeHeader(map: Int16Array, cols: i32, rows: i32, positions: Int32Array | null): void {
+  const header = headerBits(cols * rows);
+  if (cols < 1 || rows < 1) return;
   for (let bit: i32 = 0; bit < header; bit++) {
     for (let replica: i32 = 0; replica < REPLICAS; replica++) {
       const gx = replica & 7, gy = replica >> 3;
@@ -82,9 +88,9 @@ export function headerMap(width: i32, blocks: i32): Int16Array {
       const tile = nearestFree(map, cols, rows, col, row);
       if (tile < 0) break;
       map[tile] = bit;
+      if (positions) positions[bit * REPLICAS + replica] = tile;
     }
   }
-  return map;
 }
 
 export function payloadBefore(map: Int16Array, start: i32): i32 {

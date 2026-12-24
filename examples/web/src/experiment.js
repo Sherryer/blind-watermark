@@ -29,13 +29,38 @@ export function quality(original, marked) {
 }
 
 export const effects = {
-  jpeg: { name: 'JPEG 压缩', label: '质量', min: 1, max: 100, initial: 75, unit: '%' },
-  light: { name: '亮度', label: '相对亮度', min: 50, max: 150, initial: 110, unit: '%' },
+  crop: { name: '裁剪', label: '保留边长', min: 10, max: 99, initial: 60, unit: '%' },
+  rotate: { name: '旋转', label: '角度', min: -180, max: 180, initial: 23, unit: '°' },
+  scale: { name: '等比缩放', label: '边长', min: 50, max: 150, initial: 85, unit: '%' },
+  stretch: { name: '横向拉伸', label: '宽度', min: 50, max: 200, initial: 150, unit: '%' },
+  jpeg: { name: 'JPEG 压缩', label: '质量', min: 60, max: 100, initial: 80, unit: '%' },
+  light: { name: '亮度', label: '相对亮度', min: 90, max: 115, initial: 110, unit: '%' },
   mask: { name: '中心遮挡', label: '遮挡面积', min: 1, max: 90, initial: 25, unit: '%' },
-  mosaic: { name: '马赛克', label: '方块边长', min: 2, max: 32, initial: 4, unit: ' px' },
-  blur: { name: '高斯模糊', label: '标准差', min: 1, max: 10, initial: 1, unit: ' px' },
-  noise: { name: '噪声', label: '通道振幅', min: 1, max: 64, initial: 12, unit: '' },
+  mosaic: { name: '马赛克', label: '方块边长', min: 2, max: 8, initial: 4, unit: ' px' },
+  blur: { name: '高斯模糊', label: '标准差', min: 1, max: 3, initial: 2, unit: ' px' },
+  noise: { name: '噪声', label: '通道振幅', min: 1, max: 16, initial: 12, unit: '' },
 };
+
+// One scale for both real images. Fitting each image independently would
+// make a 50% resize look exactly like the original.
+export function previewBounds(before, after) {
+  return { width: Math.max(before.width, after.width), height: Math.max(before.height, after.height) };
+}
+
+export function comparisonView(type) {
+  return ['crop', 'rotate', 'scale', 'stretch'].includes(type) ? 'pair' : 'wipe';
+}
+
+export function geometry(width, height, type, value) {
+  if (type === 'rotate') {
+    const angle = value * Math.PI / 180;
+    const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle));
+    return { width: Math.ceil(width * c + height * s - 1e-9), height: Math.ceil(height * c + width * s - 1e-9), angle };
+  }
+  if (type === 'crop' || type === 'scale' || type === 'stretch') {
+    return { width: Math.round(width * value / 100), height: type === 'stretch' ? height : Math.round(height * value / 100) };
+  }
+}
 
 // Each operation starts from the decoded clean PNG. Keep noise deterministic
 // so switching engines doesn't change the test image.

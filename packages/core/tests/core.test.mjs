@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { capacity, embed, extract } from '@watermark/core';
+import { capacity, embed, extract } from '@watermark/core/v2';
 import { addLL, readLL } from '../dist/haar.js';
 import { Svd4 } from '../dist/svd.js';
 

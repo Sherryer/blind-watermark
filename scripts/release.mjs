@@ -2,9 +2,11 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dryRun = process.argv.includes('--dry-run');
+const { values } = parseArgs({ options: { 'dry-run': { type: 'boolean' } } });
+const dryRun = values['dry-run'] || process.env.npm_config_dry_run === 'true';
 const expected = [
   'CHANGELOG.md',
   'LICENSE',
@@ -39,7 +41,10 @@ if (pkg.name !== 'blind-watermark') {
   process.exit(1);
 }
 
-console.log(`准备发布 ${pkg.name}@${pkg.version}`);
+const registry = pkg.publishConfig?.registry;
+if (registry !== 'https://registry.npmjs.org/') throw new Error('发布目标必须是 npm 官方源');
+const publish = ['publish', '-w', pkg.name, '--registry', registry];
+console.log(`准备发布 ${pkg.name}@${pkg.version} → ${registry}`);
 console.log('1/4 运行测试并构建');
 run('npm', ['test']);
 
@@ -53,16 +58,16 @@ if (files.join('\n') !== expected.join('\n')) {
 }
 
 if (!dryRun) {
-  const who = spawnSync('npm', ['whoami'], { cwd: root, encoding: 'utf8' });
+  const who = spawnSync('npm', ['whoami', '--registry', registry], { cwd: root, encoding: 'utf8' });
   if (who.status !== 0) {
-    console.error('尚未登录 npm。请先在本机执行 npm login，再重新运行 npm run release。');
+    console.error(`无法确认 npm 账号。请检查网络或执行 npm login --registry=${registry} 后重试。`);
     process.exit(1);
   }
   console.log(`当前 npm 账号：${who.stdout.trim()}`);
 }
 
 console.log(dryRun ? '3/4 预览发布内容' : '3/4 预览发布内容后正式发布');
-run('npm', ['publish', '-w', 'blind-watermark', '--dry-run']);
+run('npm', [...publish, '--dry-run']);
 
 if (dryRun) {
   console.log('dry-run 完成，没有真正发布。');
@@ -70,5 +75,5 @@ if (dryRun) {
 }
 
 console.log('4/4 发布到 npm');
-run('npm', ['publish', '-w', 'blind-watermark']);
+run('npm', publish);
 console.log(`已发布 ${pkg.name}@${pkg.version}`);

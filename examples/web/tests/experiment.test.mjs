@@ -1,6 +1,29 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adjust, decode, encode, errors, quality } from '../src/experiment.js';
+import { adjust, comparisonView, decode, effects, encode, errors, geometry, previewBounds, quality } from '../src/experiment.js';
+
+test('preview uses the same scale and the actual output dimensions, not a second resize', () => {
+  const before = { width: 1014, height: 566 };
+  const crop = geometry(before.width, before.height, 'crop', 60);
+  assert.deepEqual(crop, { width: 608, height: 340 });
+  assert.deepEqual(previewBounds(before, crop), before);
+  assert.deepEqual(previewBounds(before, { width: 1521, height: 566 }), { width: 1521, height: 566 });
+  assert.deepEqual(previewBounds(before, { width: 566, height: 1014 }), { width: 1014, height: 1014 });
+});
+
+test('geometric effects open side-by-side, pixel effects open the slider', () => {
+  for (const [type, { initial }] of Object.entries(effects)) {
+    assert.equal(comparisonView(type), geometry(640, 480, type, initial) ? 'pair' : 'wipe', type);
+  }
+});
+
+test('geometry controls keep the full rotated frame and distinguish stretching from scaling', () => {
+  assert.deepEqual(geometry(640, 480, 'rotate', 90), { width: 480, height: 640, angle: Math.PI / 2 });
+  assert.deepEqual(geometry(640, 480, 'stretch', 200), { width: 1280, height: 480 });
+  assert.deepEqual(geometry(640, 480, 'scale', 75), { width: 480, height: 360 });
+  assert.deepEqual(geometry(511, 513, 'crop', 60), { width: 307, height: 308 });
+  assert.equal(geometry(640, 480, 'jpeg', 90), undefined);
+});
 
 test('UTF-8 payload uses byte length and MSB-first ordering', () => {
   assert.equal(encode('A').join(''), '01000001');

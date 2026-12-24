@@ -1,6 +1,6 @@
 import { CHECKSUM_BITS, headerBits, lengthBits, payloadCapacity } from './layout.js';
 
-function crc8(bits: Uint8Array): number {
+export function crc8(bits: Uint8Array): number {
   let crc = 0;
   for (const bit of bits) {
     const mix = ((crc >> 7) & 1) ^ bit;
@@ -33,14 +33,21 @@ export function encodeHeader(length: number, blocks: number): Uint8Array {
 }
 
 export function decodeHeader(scores: Float64Array, blocks: number): number {
+  const length = tryDecodeHeader(scores, blocks);
+  if (!length) throw new RangeError('Invalid length header');
+  return length;
+}
+
+// Zero is not a valid payload length. Mismatches are expected during grid search.
+export function tryDecodeHeader(scores: Float64Array, blocks: number): number {
   const max = payloadCapacity(blocks);
   const width = lengthBits(max);
-  if (scores.length !== headerBits(blocks)) throw new RangeError('Invalid length header');
+  if (!max || scores.length !== headerBits(blocks)) return 0;
   const bits = Uint8Array.from(scores, score => +(score > 0));
   const length = readBits(bits, 0, width);
   const checksum = readBits(bits, width, CHECKSUM_BITS);
   if (length < 1 || length > max || checksum !== crc8(bits.subarray(0, width))) {
-    throw new RangeError('Invalid length header');
+    return 0;
   }
   return length;
 }

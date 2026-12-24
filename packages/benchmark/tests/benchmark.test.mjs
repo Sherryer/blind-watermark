@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import sharp from 'sharp';
 import { embed, extract } from '@watermark/core';
+import { embedWithPilot, extractPerspective } from '../../core/dist/experimental/geometry.js';
 import { asImage, attacks, fixtures, payload, png, rgba, side } from '../cases.mjs';
 import { compare, quality } from '../metrics.mjs';
 
@@ -41,12 +43,25 @@ test('clipped screenshots and transparency survive a real PNG round trip', async
   }
 });
 
-test('replicas spread across columns even when bit count is a multiple of tiles per row', async () => {
+test('periodic copies survive a centre cover or mosaic', async () => {
   const data = (await fixtures(false)).get('gradient');
   const bits = payload(128, 99, 'random');
   const samples = await attacks(embed(asImage(data), bits).data, false);
   for (const condition of ['cover25', 'mosaic25']) {
     const recovered = extract(asImage(samples.get(condition)));
     assert.deepEqual(recovered.bits, bits, condition);
+  }
+});
+
+test('wide pilot: blind recovery after independent rotation and JPEG 4:2:0', async () => {
+  const image = asImage((await fixtures(false)).get('gradient'));
+  const bits = payload(512, 99, 'random');
+  for (const carrier of ['svd', 'chroma']) {
+    const marked = embedWithPilot(image, bits, 'fec', carrier, 16);
+    const { data, info } = await sharp(marked.data, { raw: { width: side, height: side, channels: 4 } })
+      .rotate(19.7).jpeg({ quality: 90, chromaSubsampling: '4:2:0' }).toBuffer({ resolveWithObject: true });
+    const received = { data: await rgba(data), width: info.width, height: info.height };
+    assert.deepEqual(extractPerspective(received, 'fec', carrier, 16), bits);
+    if (carrier === 'chroma') assert.deepEqual(extract(received).bits, bits);
   }
 });

@@ -1,13 +1,12 @@
+// Legacy 2.0 reference for internal comparisons only (@watermark/core/v2).
+// The default package entry and the production WASM host use v3.ts.
 import * as js from './kernel.js';
 import { TILE, payloadCapacity, tiles } from './layout.js';
-import { decodeHeader, encodeHeader } from './message.js';
+import { encodeHeader } from './message.js';
+import { extractScores } from './recovery.js';
+import type { RgbaImage } from './v3.js';
 
-export interface RgbaImage {
-  readonly width: number;
-  readonly height: number;
-  readonly data: Uint8Array | Uint8ClampedArray;
-}
-
+export type { RgbaImage };
 export { bytesToBits, bitsToBytes } from './message.js';
 
 export function capacity(width: number, height: number) {
@@ -33,7 +32,6 @@ function validate({ width, height, data }: RgbaImage, top = 0, fullHeight = heig
       data.length !== width * height * 4) throw new TypeError('Expected 8-bit RGBA pixels');
   if (width * fullHeight * 4 > 0x7fffffff) throw new RangeError('RGBA buffer exceeds the 32-bit kernel limit');
   const max = payloadCapacity(blocks);
-  if (max < 1) throw new RangeError('Image is too small for a length header');
   return {
     width, height, blocks, max,
     start: (top / TILE) * Math.floor(width / TILE),
@@ -54,12 +52,14 @@ interface Kernel {
   embedPixels(data: Uint8ClampedArray, width: number, height: number, payload: Uint8Array,
     header: Uint8Array, start: number, blocks: number): Uint8ClampedArray;
   readHeader(data: Uint8ClampedArray, width: number, height: number): Float64Array;
-  readPayload(data: Uint8ClampedArray, width: number, height: number, length: number): Float64Array;
+  readPayload(data: Uint8ClampedArray, width: number, height: number, length: number,
+    cols: number, rows: number, left: number, top: number): Float64Array;
 }
 
 export function bindKernel(kernel: Kernel) {
   function embedStripe(image: RgbaImage, bits: Uint8Array, top: number, fullHeight: number): RgbaImage {
     const { pixels, width, height, start, blocks, max } = validate(image, top, fullHeight);
+    if (max < 1) throw new RangeError('Image is too small for a length header');
     payloadBits(bits, max);
     return {
       width, height,
@@ -73,10 +73,11 @@ export function bindKernel(kernel: Kernel) {
     },
     /** Raw decisions, not evidence of watermark presence. */
     extract(image: RgbaImage) {
-      const { pixels, width, height, blocks, max } = validate(image);
-      const length = decodeHeader(kernel.readHeader(pixels, width, height), blocks);
-      if (length > max) throw new RangeError('Invalid length header');
-      const scores = kernel.readPayload(pixels, width, height, length);
+      const { pixels, width, height, max } = validate(image);
+      const header = max ? kernel.readHeader(pixels, width, height) : new Float64Array(0);
+      const scores = extractScores(pixels, width, height, header, grid =>
+        kernel.readPayload(pixels, width, height, grid.length, grid.cols, grid.rows, grid.left, grid.top)
+      );
       return { bits: Uint8Array.from(scores, score => +(score > 0)), scores };
     },
   };

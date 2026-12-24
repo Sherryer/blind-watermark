@@ -9,7 +9,7 @@ const width = 263, height = 199;
 const data = Uint8Array.from({ length: width * height * 4 }, (_, i) => (i * 17 + (i >> 4)) % 256);
 const frame = { width, height, data };
 
-test('stripes preserve header positions, replica offsets, tail and odd edges', () => {
+test('stripes preserve absolute packet and pilot phases, tail and odd edges', () => {
   const count = js.capacity(width, height);
   for (const length of [1, 13, Math.floor(count * 0.6), count]) {
     const bits = Uint8Array.from({ length }, (_, i) => +(i % 7 < 4));

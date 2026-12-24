@@ -1,0 +1,66 @@
+.viewer { min-width: 0; scroll-margin: 8px; }
+.preview { padding: 15px 18px; }
+.tools { gap: 4px; font-size: 13px; }
+.tools h2 { margin-right: auto; flex: 1; min-width: 0; flex-wrap: nowrap; font-size: 15px; }
+.tools h2 span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.upload { position: relative; overflow: hidden; border: 1px solid var(--line); }
+.upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.upload:focus-within { outline: 2px solid var(--accent); }
+.views { margin: 12px 0; border-top: 1px solid var(--line); padding-top: 12px; }
+.view-tabs { display: flex; gap: 3px; }
+.view-tabs button[aria-pressed=true] { background: #e3f5ef; color: var(--accent); }
+
+.stage-view {
+  position: relative; display: flex; height: clamp(340px, 51vh, 610px);
+  background: #172938 radial-gradient(#324654 .8px, transparent 1px) 0 0 / 14px 14px;
+  overflow: hidden; border-radius: 10px; color: white; isolation: isolate;
+}
+.stage-view.loading { align-items: center; justify-content: center; }
+.pane { position: relative; flex: 1; min-width: 0; }
+/* Each pane fits the same virtual bounds; a smaller crop remains smaller. */
+.plane { position: absolute; inset: 12px; container-type: size; display: grid; place-items: center; }
+.bounds { width: min(100cqw, calc(100cqh * var(--ratio))); aspect-ratio: var(--ratio); position: relative; }
+.photo, .crop-guide { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; }
+.photo img { width: 100%; height: 100%; display: block; }
+.crop-guide { border: 2px dashed #86ffde; box-shadow: 0 0 0 1200px #0a1b33a6; }
+.pair::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid #506472; }
+.pair .plane { inset: 42px 12px 22px; }
+.tag {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; position: absolute; top: 12px;
+  padding: 5px 10px; border: 1px solid #ffffff22; border-radius: 6px; background: #0a192bdd; font-size: 12px;
+  font-weight: 600; pointer-events: none; max-width: 46%;
+}
+.tag.left { left: 12px; }
+.tag.right { right: 12px; }
+.tag small { color: #c3ced6; font-size: 11px; white-space: nowrap; }
+.stage-view:not(.single) .right { background: #006c5dec; }
+.right small { color: #dff9f5; }
+.wipe .after { position: absolute; inset: 0; background: inherit; clip-path: inset(0 0 0 var(--cut)); }
+.divider { position: absolute; left: var(--cut); top: 0; bottom: 0; transform: translateX(-50%); width: 2px;
+  background: white; box-shadow: 0 0 5px #0b1c33aa; display: grid; place-content: center; }
+.divider svg { border-radius: 50%; background: white; color: #0b1c33; width: 36px; height: 36px;
+  padding: 7px; box-shadow: 0 2px 12px #091e38a6; }
+.wipe-control { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.wipe:focus-within { outline: 3px solid #18b69b; }
+.image-meta { margin-top: 12px; font-size: 13px; }
+.image-meta .line { gap: 18px; }
+.link { color: var(--accent); font-weight: 600; }
+@media (max-width: 900px) {
+  .stage-view { height: clamp(245px, 54vw, 410px); }
+  .preview { padding: 14px; }
+}
+@media (max-width: 570px) {
+  .views { gap: 3px; }
+  .views button, .tools button, .upload { font-size: 12px; padding: 7px 6px; gap: 3px; }
+  .tools h2 { font-size: 12px; gap: 4px; }
+  .tools button svg, .tools h2 svg { display: none; }
+  .tag { top: 7px; padding: 3px 6px; gap: 2px 6px; max-width: 47%; }
+  .tag.left { left: 6px; }
+  .tag.right { right: 6px; }
+  .pair .plane { inset: 44px 5px 16px; }
+  .image-meta { font-size: 12px; }
+  .image-meta .line { gap: 10px; }
+}
+@media (max-width: 365px) {
+  .views button svg { display: none; }
+}
