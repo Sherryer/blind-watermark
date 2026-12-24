@@ -1,6 +1,6 @@
 # blind-watermark
 
-blindWatermark 是一个用于给图片嵌入数字水印的前端库。解水印 **不需要原图** 。
+这是 `blind-watermark` 的开发仓库。对外发布包是 `blind-watermark@2.0.0`，用法见 [`packages/blind-watermark/README.md`](packages/blind-watermark/README.md)。
 
 ## 开发工作区
 使用 Node.js 22.12+ 和 npm 10，从仓库根目录执行：
@@ -17,14 +17,17 @@ npm test
 npm run build
 npm run perf
 npm run bench
+npm run release
 ```
 
-- `packages/core`：一套 RGBA / 原始 bit 算法，分别编译为 JS 和 WASM。
-- `packages/node`：服务端图片编解码适配器，直接收发 Buffer。
+发布只在仓库根目录执行 `npm run release`。它会先跑测试和构建，再检查打包文件，最后发布 `blind-watermark`。如果只想预演、不真正上传，执行 `npm run release -- --dry-run`。
+
+- `packages/core`：一套 RGBA / 原始 bit 算法，分别编译为 JS 和 WASM。不单独对外发布。
+- `packages/blind-watermark`：唯一对外包，提供浏览器和 Node 入口。
 - `packages/benchmark`：批量测试图片、干扰、指标和 JS / WASM 对照。
 - `examples/web`：React + Vite 测试台。需支持模块 Worker、OffscreenCanvas 和 createImageBitmap 的现代浏览器。
 
-根 `package-lock.json` 是工作区的安装依据。
+根 `package-lock.json` 是工作区的安装依据。`review.md` 只保留在仓库内。
 
 ## 浏览器测试
 - 默认 JS、自动并行、标准 PNG。保持图片和水印内容不变，每次只切换一个参数重新生成。页面保留各配置最近一次的时间、文件大小、PSNR 和误码数。首次包含线程启动、模块加载或编译，建议分别预热再比较。
@@ -34,30 +37,13 @@ npm run bench
 - 干扰从同一份水印 PNG 独立生成，可下载并查看误码。JPEG 使用浏览器编码器，透明处垫白。浏览器 Canvas 预乘 Alpha 可能损失透明区域的 RGB，与服务端结果不一定逐像素一致。
 - 「仅提取」读取所选输入图，不会先写入。文本用 UTF-8。长度由水印图中的固定长度块恢复，无需再填写 bit 数。
 
-## Node 图片入口
-先运行 `npm run build:core`。以下为工作区 ESM 示例，无需 DOM、Canvas 或 Base64：
-
-```js
-import { readFile, writeFile } from 'node:fs/promises';
-import { embed, extract } from '@watermark/node';
-
-const png = await embed(await readFile('originBig.png'), 'Sherry Watermark');
-await writeFile('marked.png', png);
-const payload = await extract(png);
-console.log(payload.toString('utf8'));
-```
-
-`embed` 接受字符串或字节。字符串按 UTF-8 写入；如果调用方需要保密，应先自行加密，再把密文字节交给 `embed`。`extract` 返回 Buffer。`sharp` 负责编解码和 EXIF 方向归一化，输出 PNG Buffer。写入可选 `fastPng: true` 使用压缩级别 0。需要 Base64 时自行调用 `png.toString('base64')`。Node 的核心计算是同步的，高并发服务应在自己的 worker_threads 池内调用。
-
-内容最长为完整 8×8 块数的 1/8，超长会报错。图片太小、无法放下长度头时也会报错。大约 256×256 及以上才能稳定使用。
-
 ## WASM 构建
-`npm start`、`npm test`、`npm run build` 都会先构建核心。修改 `packages/core/src` 后可单独运行 `npm run build:core`。`tsc` 和 AssemblyScript `asc` 共享 `src/kernel.ts`，后者生成 `dist/watermark.wasm` 和 raw ESM 绑定。浏览器通过 Vite 资源 URL 加载，Node 通过文件 URL 读取，统一交给 `createWasmEngine`。无需 Emscripten 或手改任何生成文件。
+`npm start`、`npm test`、`npm run build` 都会先构建核心和对外包。修改 `packages/core/src` 后可单独运行 `npm run build:core`。`tsc` 和 AssemblyScript `asc` 共享 `src/kernel.ts`，后者生成 `dist/watermark.wasm` 和 raw ESM 绑定。实验室通过 Vite 资源 URL 加载，对外包把 wasm 放在自己的 `dist/` 里。无需 Emscripten 或手改任何生成文件。
 
 优化构建关闭内核逐次数组边界检查，只通过带尺寸、类型和容量检查的 `bindKernel` 入口调用。每次跨边界传一帧或一个分片，绑定将输出复制到 JS 后再手动回收 WASM 临时对象。大图仍会占用多份 RGBA 缓冲。
 
 ## 核心接口
-`npm run build` 后，在工作区的 ESM 代码中：
+`npm run build:core` 后，工作区内部 ESM 代码可以继续直接使用核心：
 
 ```js
 import { capacity, embed, extract } from '@watermark/core';

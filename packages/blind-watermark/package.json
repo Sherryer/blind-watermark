@@ -1,0 +1,71 @@
+{
+  "name": "blind-watermark",
+  "version": "2.0.0",
+  "description": "Blind image watermarking for browsers and Node.js. Extraction does not need the original image.",
+  "license": "ISC",
+  "author": "Sherry",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sherryer/blind-watermark.git"
+  },
+  "keywords": [
+    "blind-watermark",
+    "watermark",
+    "steganography",
+    "image"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      },
+      "node": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "default": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      }
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/bundle.mjs",
+    "prepack": "node scripts/prepack.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "peerDependencies": {
+    "sharp": ">=0.34.0"
+  },
+  "peerDependenciesMeta": {
+    "sharp": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@watermark/core": "2.0.0",
+    "esbuild": "0.25.12",
+    "sharp": "0.34.5",
+    "@types/node": "22.19.3",
+    "typescript": "5.9.3"
+  }
+}

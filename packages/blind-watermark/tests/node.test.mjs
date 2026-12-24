@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { embed, extract } from '@watermark/node';
+import { capacity, embed, extract } from '../dist/node.js';
 
 test('PNG Buffer round trip across engines preserves dimensions and alpha', async () => {
   const input = await sharp({ create: {
@@ -39,4 +39,5 @@ test('oversized payload and undersized images fail with a clear error', async ()
   const image = await sharp({ create: { width: 256, height: 256, channels: 3, background: '#111' } }).png().toBuffer();
   await assert.rejects(embed(small, 'Hi'), RangeError);
   await assert.rejects(embed(image, 'x'.repeat(32)), RangeError);
+  assert.equal(capacity(256, 256), 128);
 });

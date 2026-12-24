@@ -1,11 +1,14 @@
 {
   "name": "@watermark/core",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
-    "./wasm": "./wasm.mjs",
+    "./wasm": {
+      "types": "./wasm.d.ts",
+      "default": "./wasm.mjs"
+    },
     "./kernel.wasm": "./dist/watermark.wasm"
   },
   "types": "./dist/index.d.ts",

@@ -6,12 +6,14 @@
     "examples/web"
   ],
   "scripts": {
-    "start": "npm run build:core && npm start -w @watermark/web",
+    "start": "npm run build:lib && npm start -w @watermark/web",
     "build:core": "npm run build -w @watermark/core",
-    "build": "npm run build:core && npm run build -w @watermark/web",
-    "test": "npm run build:core && npm test -w @watermark/core -w @watermark/node -w @watermark/web -w @watermark/benchmark",
+    "build:lib": "npm run build:core && npm run build -w blind-watermark",
+    "build": "npm run build:lib && npm run build -w @watermark/web",
+    "test": "npm run build:lib && npm test -w @watermark/core -w blind-watermark -w @watermark/web -w @watermark/benchmark",
     "bench": "npm run build:core && npm run bench -w @watermark/benchmark --",
-    "perf": "npm run build:core && npm run perf -w @watermark/benchmark"
+    "perf": "npm run build:core && npm run perf -w @watermark/benchmark",
+    "release": "node scripts/release.mjs"
   },
   "engines": {
     "node": ">=22"
