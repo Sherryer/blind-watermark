@@ -1,0 +1,728 @@
+{
+  "hybrid": {
+    "all": {
+      "n": 988,
+      "exact": {
+        "chroma": 375,
+        "fixed": 583,
+        "adaptive": 666,
+        "luma": 522,
+        "independent": 663,
+        "combined": 679
+      },
+      "wrong": {
+        "chroma": 0,
+        "fixed": 0,
+        "adaptive": 0,
+        "luma": 0,
+        "independent": 0,
+        "combined": 0
+      },
+      "conflicts": {
+        "chroma": 0,
+        "fixed": 0,
+        "adaptive": 0,
+        "luma": 0,
+        "independent": 0,
+        "combined": 0
+      },
+      "independentGain": 87,
+      "adaptiveOnly": 9,
+      "lost": 0
+    },
+    "negatives": {
+      "n": 182,
+      "exact": {
+        "chroma": 0,
+        "luma": 0,
+        "fixed": 0,
+        "adaptive": 0,
+        "independent": 0,
+        "combined": 0
+      },
+      "wrong": {
+        "chroma": 0,
+        "luma": 0,
+        "fixed": 0,
+        "adaptive": 0,
+        "independent": 0,
+        "combined": 0
+      },
+      "conflicts": {
+        "chroma": 0,
+        "luma": 0,
+        "fixed": 0,
+        "adaptive": 0,
+        "independent": 0,
+        "combined": 0
+      },
+      "independentGain": 0,
+      "adaptiveOnly": 0,
+      "lost": 0
+    },
+    "crops420": {
+      "70": {
+        "n": 156,
+        "exact": {
+          "chroma": 0,
+          "luma": 58,
+          "fixed": 25,
+          "adaptive": 57,
+          "independent": 58,
+          "combined": 58
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 33,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "80": {
+        "n": 156,
+        "exact": {
+          "chroma": 0,
+          "luma": 85,
+          "fixed": 52,
+          "adaptive": 86,
+          "independent": 85,
+          "combined": 87
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 33,
+        "adaptiveOnly": 2,
+        "lost": 0
+      },
+      "90": {
+        "n": 156,
+        "exact": {
+          "chroma": 31,
+          "luma": 89,
+          "fixed": 96,
+          "adaptive": 100,
+          "independent": 97,
+          "combined": 102
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 5,
+        "adaptiveOnly": 1,
+        "lost": 0
+      }
+    },
+    "tests": {
+      "clean": {
+        "n": 52,
+        "exact": {
+          "chroma": 52,
+          "fixed": 52,
+          "adaptive": 52,
+          "luma": 42,
+          "independent": 52,
+          "combined": 52
+        },
+        "wrong": {
+          "chroma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 0,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "jpeg90": {
+        "n": 52,
+        "exact": {
+          "fixed": 48,
+          "adaptive": 48,
+          "chroma": 35,
+          "luma": 37,
+          "independent": 45,
+          "combined": 48
+        },
+        "wrong": {
+          "fixed": 0,
+          "adaptive": 0,
+          "chroma": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "fixed": 0,
+          "adaptive": 0,
+          "chroma": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 0,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "jpeg80": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 31,
+          "fixed": 30,
+          "adaptive": 33,
+          "independent": 31,
+          "combined": 33
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 1,
+        "adaptiveOnly": 2,
+        "lost": 0
+      },
+      "jpeg70": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 29,
+          "fixed": 18,
+          "adaptive": 27,
+          "independent": 29,
+          "combined": 29
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 11,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop": {
+        "n": 52,
+        "exact": {
+          "chroma": 52,
+          "fixed": 52,
+          "adaptive": 52,
+          "luma": 36,
+          "independent": 52,
+          "combined": 52
+        },
+        "wrong": {
+          "chroma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 0,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop444q80": {
+        "n": 52,
+        "exact": {
+          "chroma": 38,
+          "fixed": 37,
+          "adaptive": 38,
+          "luma": 28,
+          "independent": 41,
+          "combined": 42
+        },
+        "wrong": {
+          "chroma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 4,
+        "adaptiveOnly": 1,
+        "lost": 0
+      },
+      "crop90@51,79": {
+        "n": 52,
+        "exact": {
+          "chroma": 5,
+          "luma": 28,
+          "fixed": 31,
+          "adaptive": 32,
+          "independent": 29,
+          "combined": 32
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 1,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop80@51,79": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 28,
+          "fixed": 14,
+          "adaptive": 27,
+          "independent": 28,
+          "combined": 28
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 14,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop70@51,79": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 20,
+          "fixed": 8,
+          "adaptive": 20,
+          "independent": 20,
+          "combined": 20
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 12,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop90@48,64": {
+        "n": 52,
+        "exact": {
+          "adaptive": 39,
+          "chroma": 18,
+          "luma": 32,
+          "fixed": 37,
+          "independent": 38,
+          "combined": 39
+        },
+        "wrong": {
+          "adaptive": 0,
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "adaptive": 0,
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 1,
+        "adaptiveOnly": 1,
+        "lost": 0
+      },
+      "crop80@48,64": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 29,
+          "fixed": 20,
+          "adaptive": 29,
+          "independent": 29,
+          "combined": 29
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 9,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop70@48,64": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 19,
+          "fixed": 8,
+          "adaptive": 18,
+          "independent": 19,
+          "combined": 19
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 11,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop90@55,75": {
+        "n": 52,
+        "exact": {
+          "chroma": 8,
+          "luma": 29,
+          "fixed": 28,
+          "adaptive": 29,
+          "independent": 30,
+          "combined": 31
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 3,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "crop80@55,75": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 28,
+          "fixed": 18,
+          "adaptive": 30,
+          "independent": 28,
+          "combined": 30
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 10,
+        "adaptiveOnly": 2,
+        "lost": 0
+      },
+      "crop70@55,75": {
+        "n": 52,
+        "exact": {
+          "chroma": 0,
+          "luma": 19,
+          "fixed": 9,
+          "adaptive": 19,
+          "independent": 19,
+          "combined": 19
+        },
+        "wrong": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "luma": 0,
+          "fixed": 0,
+          "adaptive": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 10,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "rotate": {
+        "n": 52,
+        "exact": {
+          "chroma": 48,
+          "adaptive": 48,
+          "fixed": 48,
+          "luma": 21,
+          "independent": 48,
+          "combined": 48
+        },
+        "wrong": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 0,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "scale": {
+        "n": 52,
+        "exact": {
+          "chroma": 50,
+          "adaptive": 50,
+          "fixed": 50,
+          "luma": 26,
+          "independent": 50,
+          "combined": 50
+        },
+        "wrong": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 0,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "perspective": {
+        "n": 52,
+        "exact": {
+          "chroma": 48,
+          "adaptive": 48,
+          "fixed": 48,
+          "luma": 24,
+          "independent": 48,
+          "combined": 48
+        },
+        "wrong": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 0,
+        "adaptiveOnly": 0,
+        "lost": 0
+      },
+      "perspective90": {
+        "n": 52,
+        "exact": {
+          "chroma": 21,
+          "adaptive": 27,
+          "fixed": 27,
+          "luma": 16,
+          "independent": 27,
+          "combined": 30
+        },
+        "wrong": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "conflicts": {
+          "chroma": 0,
+          "adaptive": 0,
+          "fixed": 0,
+          "luma": 0,
+          "independent": 0,
+          "combined": 0
+        },
+        "independentGain": 0,
+        "adaptiveOnly": 3,
+        "lost": 0
+      }
+    }
+  }
+}

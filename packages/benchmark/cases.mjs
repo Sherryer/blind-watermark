@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -7,6 +8,30 @@ const raw = { width: side, height: side, channels: 4 };
 export const asImage = data => ({ width: side, height: side, data });
 export const png = data => sharp(data, { raw }).png().toBuffer();
 export const rgba = buffer => sharp(buffer).ensureAlpha().raw().toBuffer();
+
+// Shared synthetic perspective fixture. Pixel coordinates refer to centres.
+export const shiftX = 7.31, shiftY = -12.73;
+export function warp(image, { gx, gy, angle = 0, sx = 1, sy = 1, width = side, height = side }) {
+  const data = new Uint8ClampedArray(width * height * 4);
+  const cos = Math.cos(angle * Math.PI / 180), sin = Math.sin(angle * Math.PI / 180);
+  for (let i = 0; i < width * height; i++) {
+    const x = i % width - width / 2 + 0.5, y = Math.floor(i / width) - height / 2 + 0.5;
+    const d = 1 + (gx * x + gy * y) / side;
+    const u = (cos * x + sin * y) / (sx * d) + side / 2 + shiftX;
+    const v = (cos * y - sin * x) / (sy * d) + side / 2 + shiftY;
+    if (u < 0 || v < 0 || u >= side - 1 || v >= side - 1) {
+      data[i * 4 + 3] = 255;
+      continue;
+    }
+    const ix = Math.floor(u), iy = Math.floor(v), fx = u - ix, fy = v - iy;
+    for (let c = 0; c < 4; c++) {
+      const a = (iy * side + ix) * 4 + c, b = a + side * 4;
+      data[i * 4 + c] = (1 - fy) * ((1 - fx) * image.data[a] + fx * image.data[a + 4]) +
+        fy * ((1 - fx) * image.data[b] + fx * image.data[b + 4]);
+    }
+  }
+  return { width, height, data };
+}
 
 function random(seed) {
   return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32;
@@ -31,11 +56,15 @@ function synthetic(pixel) {
   return data;
 }
 
-export async function fixtures(full) {
+export async function fixtures(full, { onMissing } = {}) {
   const images = new Map();
   for (const [name, path] of Object.entries({
     origin: 'origin.png', lenna: 'Lenna.jpeg', photo: 'tools/examplePic.jpeg', screenshot: 'example.png',
   })) {
+    if (onMissing && !existsSync(root + path)) {
+      onMissing(path);
+      continue;
+    }
     const image = sharp(root + path).resize(side, side, { fit: 'fill' }).ensureAlpha();
     images.set(name, await image.raw().toBuffer());
     if (full) {

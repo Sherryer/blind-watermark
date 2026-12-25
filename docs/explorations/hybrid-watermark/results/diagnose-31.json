@@ -1,0 +1,3248 @@
+{
+  "meta": {
+    "inputs": 26,
+    "names": [
+      "origin",
+      "origin-gray",
+      "origin-dark",
+      "origin-light",
+      "origin-blur",
+      "origin-contrast",
+      "lenna",
+      "lenna-gray",
+      "lenna-dark",
+      "lenna-light",
+      "lenna-blur",
+      "lenna-contrast",
+      "photo",
+      "photo-gray",
+      "photo-dark",
+      "photo-light",
+      "photo-blur",
+      "photo-contrast",
+      "document",
+      "gradient",
+      "solid-0",
+      "solid-128",
+      "solid-255",
+      "checker",
+      "alpha",
+      "texture"
+    ],
+    "skipped": [
+      "example.png"
+    ],
+    "length": 512,
+    "cropDx": 3,
+    "cropDy": 7
+  },
+  "perspectiveJpeg90": {
+    "samples": 104,
+    "recovered": 70,
+    "A": 3,
+    "B": 31,
+    "wrong": 0,
+    "oracleOk": 16,
+    "oracleFail": 18,
+    "oracleOkBlindFail": 16,
+    "locator": {
+      "perspective": 31,
+      "affine": 3,
+      "grid": 0,
+      "none": 0
+    },
+    "crop": {
+      "truePhaseRanked": 0,
+      "markerLockKnown": 0,
+      "fecOkKnown": 0,
+      "markerLockRanked": 0,
+      "anyPhaseOk": 0
+    },
+    "oracleAmongFail": {
+      "ok": 16,
+      "fail": 18
+    },
+    "failures": [
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "origin",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "origin-contrast",
+        "testName": "rotated"
+      },
+      {
+        "class": "A",
+        "officialError": "No complete watermark found",
+        "payloadError": null,
+        "locators": {
+          "perspective": false,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": "Inconsistent perspective grids",
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "origin-contrast",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "lenna-dark",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "lenna-light",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "lenna-light",
+        "testName": "horizontal"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "lenna-light",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "lenna-contrast",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "lenna-contrast",
+        "testName": "horizontal"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "lenna-contrast",
+        "testName": "rotated"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "lenna-contrast",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo",
+        "testName": "horizontal"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo",
+        "testName": "rotated"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-dark",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-dark",
+        "testName": "horizontal"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo-dark",
+        "testName": "rotated"
+      },
+      {
+        "class": "A",
+        "officialError": "No complete watermark found",
+        "payloadError": null,
+        "locators": {
+          "perspective": false,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": "Inconsistent perspective grids",
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo-dark",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-light",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-light",
+        "testName": "horizontal"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-light",
+        "testName": "rotated"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-light",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo-blur",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo-blur",
+        "testName": "rotated"
+      },
+      {
+        "class": "A",
+        "officialError": "No complete watermark found",
+        "payloadError": null,
+        "locators": {
+          "perspective": false,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": "Inconsistent perspective grids",
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": true,
+        "oracleError": null,
+        "name": "photo-blur",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-contrast",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-contrast",
+        "testName": "horizontal"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-contrast",
+        "testName": "rotated"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": false,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": "No distinct grid peaks"
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "photo-contrast",
+        "testName": "cropped"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "alpha",
+        "testName": "vertical"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "alpha",
+        "testName": "horizontal"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "alpha",
+        "testName": "rotated"
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "payloadError": "No complete periodic message",
+        "locators": {
+          "perspective": true,
+          "affine": true,
+          "grid": true,
+          "perspectiveError": null,
+          "affineError": null,
+          "gridError": null
+        },
+        "oracleOk": false,
+        "oracleError": "No complete periodic message",
+        "name": "alpha",
+        "testName": "cropped"
+      }
+    ]
+  },
+  "perspectiveByCase": {
+    "vertical": {
+      "samples": 26,
+      "recovered": 18,
+      "A": 0,
+      "B": 8,
+      "wrong": 0,
+      "oracleOk": 3,
+      "oracleFail": 5,
+      "oracleOkBlindFail": 3,
+      "locator": {
+        "perspective": 8,
+        "affine": 0,
+        "grid": 0,
+        "none": 0
+      },
+      "crop": {
+        "truePhaseRanked": 0,
+        "markerLockKnown": 0,
+        "fecOkKnown": 0,
+        "markerLockRanked": 0,
+        "anyPhaseOk": 0
+      },
+      "oracleAmongFail": {
+        "ok": 3,
+        "fail": 5
+      },
+      "failures": [
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "lenna-light",
+          "testName": "vertical"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "lenna-contrast",
+          "testName": "vertical"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo",
+          "testName": "vertical"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-dark",
+          "testName": "vertical"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-light",
+          "testName": "vertical"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo-blur",
+          "testName": "vertical"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-contrast",
+          "testName": "vertical"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "alpha",
+          "testName": "vertical"
+        }
+      ]
+    },
+    "horizontal": {
+      "samples": 26,
+      "recovered": 19,
+      "A": 0,
+      "B": 7,
+      "wrong": 0,
+      "oracleOk": 3,
+      "oracleFail": 4,
+      "oracleOkBlindFail": 3,
+      "locator": {
+        "perspective": 7,
+        "affine": 0,
+        "grid": 0,
+        "none": 0
+      },
+      "crop": {
+        "truePhaseRanked": 0,
+        "markerLockKnown": 0,
+        "fecOkKnown": 0,
+        "markerLockRanked": 0,
+        "anyPhaseOk": 0
+      },
+      "oracleAmongFail": {
+        "ok": 3,
+        "fail": 4
+      },
+      "failures": [
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "lenna-light",
+          "testName": "horizontal"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "lenna-contrast",
+          "testName": "horizontal"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo",
+          "testName": "horizontal"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-dark",
+          "testName": "horizontal"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-light",
+          "testName": "horizontal"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-contrast",
+          "testName": "horizontal"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "alpha",
+          "testName": "horizontal"
+        }
+      ]
+    },
+    "rotated": {
+      "samples": 26,
+      "recovered": 18,
+      "A": 0,
+      "B": 8,
+      "wrong": 0,
+      "oracleOk": 5,
+      "oracleFail": 3,
+      "oracleOkBlindFail": 5,
+      "locator": {
+        "perspective": 8,
+        "affine": 0,
+        "grid": 0,
+        "none": 0
+      },
+      "crop": {
+        "truePhaseRanked": 0,
+        "markerLockKnown": 0,
+        "fecOkKnown": 0,
+        "markerLockRanked": 0,
+        "anyPhaseOk": 0
+      },
+      "oracleAmongFail": {
+        "ok": 5,
+        "fail": 3
+      },
+      "failures": [
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "origin-contrast",
+          "testName": "rotated"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "lenna-contrast",
+          "testName": "rotated"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo",
+          "testName": "rotated"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo-dark",
+          "testName": "rotated"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-light",
+          "testName": "rotated"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo-blur",
+          "testName": "rotated"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-contrast",
+          "testName": "rotated"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "alpha",
+          "testName": "rotated"
+        }
+      ]
+    },
+    "cropped": {
+      "samples": 26,
+      "recovered": 15,
+      "A": 3,
+      "B": 8,
+      "wrong": 0,
+      "oracleOk": 5,
+      "oracleFail": 6,
+      "oracleOkBlindFail": 5,
+      "locator": {
+        "perspective": 8,
+        "affine": 3,
+        "grid": 0,
+        "none": 0
+      },
+      "crop": {
+        "truePhaseRanked": 0,
+        "markerLockKnown": 0,
+        "fecOkKnown": 0,
+        "markerLockRanked": 0,
+        "anyPhaseOk": 0
+      },
+      "oracleAmongFail": {
+        "ok": 5,
+        "fail": 6
+      },
+      "failures": [
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "origin",
+          "testName": "cropped"
+        },
+        {
+          "class": "A",
+          "officialError": "No complete watermark found",
+          "payloadError": null,
+          "locators": {
+            "perspective": false,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": "Inconsistent perspective grids",
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "origin-contrast",
+          "testName": "cropped"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "lenna-dark",
+          "testName": "cropped"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "lenna-light",
+          "testName": "cropped"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "lenna-contrast",
+          "testName": "cropped"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo",
+          "testName": "cropped"
+        },
+        {
+          "class": "A",
+          "officialError": "No complete watermark found",
+          "payloadError": null,
+          "locators": {
+            "perspective": false,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": "Inconsistent perspective grids",
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo-dark",
+          "testName": "cropped"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-light",
+          "testName": "cropped"
+        },
+        {
+          "class": "A",
+          "officialError": "No complete watermark found",
+          "payloadError": null,
+          "locators": {
+            "perspective": false,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": "Inconsistent perspective grids",
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": true,
+          "oracleError": null,
+          "name": "photo-blur",
+          "testName": "cropped"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": false,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": "No distinct grid peaks"
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "photo-contrast",
+          "testName": "cropped"
+        },
+        {
+          "class": "B",
+          "officialError": "No complete watermark found",
+          "payloadError": "No complete periodic message",
+          "locators": {
+            "perspective": true,
+            "affine": true,
+            "grid": true,
+            "perspectiveError": null,
+            "affineError": null,
+            "gridError": null
+          },
+          "oracleOk": false,
+          "oracleError": "No complete periodic message",
+          "name": "alpha",
+          "testName": "cropped"
+        }
+      ]
+    }
+  },
+  "cropPlain": {
+    "samples": 26,
+    "recovered": 26,
+    "A": 0,
+    "B": 0,
+    "wrong": 0,
+    "oracleOk": 0,
+    "oracleFail": 0,
+    "oracleOkBlindFail": 0,
+    "locator": {
+      "perspective": 0,
+      "affine": 0,
+      "grid": 0,
+      "none": 0
+    },
+    "crop": {
+      "truePhaseRanked": 0,
+      "markerLockKnown": 0,
+      "fecOkKnown": 0,
+      "markerLockRanked": 0,
+      "anyPhaseOk": 0
+    },
+    "oracleAmongFail": {
+      "ok": 0,
+      "fail": 0
+    },
+    "failures": []
+  },
+  "cropJpeg90": {
+    "samples": 26,
+    "recovered": 17,
+    "A": 0,
+    "B": 9,
+    "wrong": 0,
+    "oracleOk": 0,
+    "oracleFail": 9,
+    "oracleOkBlindFail": 0,
+    "locator": {
+      "perspective": 0,
+      "affine": 0,
+      "grid": 0,
+      "none": 0
+    },
+    "crop": {
+      "truePhaseRanked": 0,
+      "markerLockKnown": 9,
+      "fecOkKnown": 0,
+      "markerLockRanked": 9,
+      "anyPhaseOk": 0
+    },
+    "oracleAmongFail": {
+      "ok": 0,
+      "fail": 9
+    },
+    "failures": [
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.33874506750136896,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.237829146611324
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.24261112207453175,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.877864754148498
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.21655198866281822,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.805050186036322
+          },
+          {
+            "dx": 4,
+            "dy": 1,
+            "strength": 0.18379753823387895,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.47350943235498
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.4575664991421675,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.3390617929475458,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.20114219601876
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.23651602276382888,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.975044380696
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.21456063584683557,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.181613319957677
+          },
+          {
+            "dx": 6,
+            "dy": 2,
+            "strength": 0.15855525548109647,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.659416939006422
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 8.312246108244352,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna-dark",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.26061989609083624,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.68459515482834
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.19007031547008116,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.486060890053729
+          },
+          {
+            "dx": 5,
+            "dy": 3,
+            "strength": 0.16727255245688624,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.830797398137799
+          },
+          {
+            "dx": 4,
+            "dy": 1,
+            "strength": 0.1586918092831788,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.096414536244566
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.730091798524766,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna-light",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.1581699878651507,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.001416952254932
+          },
+          {
+            "dx": 3,
+            "dy": 4,
+            "strength": 0.08044214591790176,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.239952934588834
+          },
+          {
+            "dx": 5,
+            "dy": 3,
+            "strength": 0.07762370248271665,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.785300096472257
+          },
+          {
+            "dx": 2,
+            "dy": 5,
+            "strength": 0.07109322319473499,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.345568996000956
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.324574426451317,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna-contrast",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.2359761009941678,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.176284227067962
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.18903309320895248,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.533609879775748
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.12814510172470403,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.094382521212625
+          },
+          {
+            "dx": 4,
+            "dy": 1,
+            "strength": 0.08938193546643579,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.635955748809702
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.621158118717124,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.2678643092800317,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.391382570767192
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.1717751321297926,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.731785697172651
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.14050408798309455,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.970165978168758
+          },
+          {
+            "dx": 4,
+            "dy": 1,
+            "strength": 0.11587311270689964,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.33535254252834
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.329093181826844,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo-dark",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.2245236819424903,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.856387265416965
+          },
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.21965769328068013,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.591256427231704
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.16467306923237224,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.311326521904226
+          },
+          {
+            "dx": 5,
+            "dy": 7,
+            "strength": 0.15807449567015525,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.617718002757032
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.913089958102378,
+          "fecTried": 3,
+          "fecOk": 0
+        },
+        "name": "photo-light",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.08504477726015933,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.226895459643737
+          },
+          {
+            "dx": 7,
+            "dy": 2,
+            "strength": 0.06868240700384023,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.722283808005951
+          },
+          {
+            "dx": 6,
+            "dy": 2,
+            "strength": 0.05979405933526582,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.875520046337565
+          },
+          {
+            "dx": 6,
+            "dy": 1,
+            "strength": 0.05942084233393158,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.401988006578695
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.300570240911576,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo-contrast",
+        "quality": 90
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "strength": 0.07573818086133992,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 5.5505687955235095
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.0691297417577992,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 5.602741586873228
+          },
+          {
+            "dx": 1,
+            "dy": 7,
+            "strength": 0.0602924220463755,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.508205312305394
+          },
+          {
+            "dx": 1,
+            "dy": 6,
+            "strength": 0.05713691115683557,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.8900778827983205
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.084285328139192,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "alpha",
+        "quality": 90
+      }
+    ]
+  },
+  "cropJpeg80": {
+    "samples": 26,
+    "recovered": 0,
+    "A": 0,
+    "B": 26,
+    "wrong": 0,
+    "oracleOk": 0,
+    "oracleFail": 26,
+    "oracleOkBlindFail": 0,
+    "locator": {
+      "perspective": 0,
+      "affine": 0,
+      "grid": 0,
+      "none": 0
+    },
+    "crop": {
+      "truePhaseRanked": 0,
+      "markerLockKnown": 26,
+      "fecOkKnown": 0,
+      "markerLockRanked": 26,
+      "anyPhaseOk": 0
+    },
+    "oracleAmongFail": {
+      "ok": 0,
+      "fail": 26
+    },
+    "failures": [
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.16798482227733721,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.987747323051913
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.14538152809911029,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.873519478313235
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.12634248281135227,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.5135478442501356
+          },
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.1093270073861439,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.076154308209258
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.444449701693523,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "origin",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.4720721806741688,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.217127124520436
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.47029671648675464,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.15969959294728
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "strength": 0.4696252913650982,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.447455022450997
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "strength": 0.4619546027102972,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.845325049346913
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 8.258308014412743,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "origin-gray",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.20869523807559628,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.718878953893409
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.1582459630373651,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.386045385974604
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.14301445965194517,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.787806793513415
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.14227948559195555,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.765548723406118
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.6433412904128515,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "origin-dark",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.2989568983155526,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.534229715179574
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.2911539479875156,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.897611304299096
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.28178621933306797,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.250261401530615
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.27926287267700434,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.015226576450589
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 8.03458956857366,
+          "fecTried": 3,
+          "fecOk": 0
+        },
+        "name": "origin-light",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.20555308700083663,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.931933711867636
+          },
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.1946405623975681,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.723350498477032
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.1523322813935329,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.805262218550038
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.1259376635562214,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.678891492764019
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.514690632289968,
+          "fecTried": 3,
+          "fecOk": 0
+        },
+        "name": "origin-blur",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.17398348269190744,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.369764130788018
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.12274977241214954,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.755814767264653
+          },
+          {
+            "dx": 4,
+            "dy": 1,
+            "strength": 0.11815512724991421,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.875021389765359
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.1156351412358174,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.336155850591317
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.610518211807417,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "origin-contrast",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.12604029786250648,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.266120631960255
+          },
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.10823833445640027,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.536490400156298
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.10789002480587925,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.198544378244219
+          },
+          {
+            "dx": 5,
+            "dy": 7,
+            "strength": 0.10374168275580284,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.34710048722543
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.096806153551025,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.47955725877156247,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.106081288283756
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "strength": 0.47924131550140525,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.264486867532456
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "strength": 0.4768777696051387,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.232794056528611
+          },
+          {
+            "dx": 7,
+            "dy": 0,
+            "strength": 0.4761764745831398,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.188776139248079
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 8.18210999512623,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "lenna-gray",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.16067474715775068,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.319338317503542
+          },
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.15570808682291437,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.455698694561242
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.1278613361588893,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.421220992950934
+          },
+          {
+            "dx": 6,
+            "dy": 7,
+            "strength": 0.10586832674363011,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.966216561183341
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.406910924838997,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna-dark",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.13414355285307986,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.021097580766398
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.10300537105108314,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.743109291555566
+          },
+          {
+            "dx": 5,
+            "dy": 3,
+            "strength": 0.0999624607190616,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.1341525484461625
+          },
+          {
+            "dx": 1,
+            "dy": 7,
+            "strength": 0.0975434216622452,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.285861983322024
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.196773381649733,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna-light",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.23575863554514734,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.056085456044446
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.17672790247829312,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.112441013458493
+          },
+          {
+            "dx": 6,
+            "dy": 1,
+            "strength": 0.12970242946364666,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.907403254297783
+          },
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.12808598534395121,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.401246200007519
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 8.862911437823431,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna-blur",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.10287988998917968,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.152985792829556
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.07922541126344831,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 5.7583231241910955
+          },
+          {
+            "dx": 1,
+            "dy": 4,
+            "strength": 0.053954021394219065,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.948622282806648
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "strength": 0.048371169724066375,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.649994544843036
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.892605060401877,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "lenna-contrast",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 0,
+            "strength": 0.11169555617359277,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.431676106310457
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "strength": 0.08312858225662748,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.447781344310402
+          },
+          {
+            "dx": 2,
+            "dy": 3,
+            "strength": 0.08037270885268157,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.172375562545092
+          },
+          {
+            "dx": 6,
+            "dy": 1,
+            "strength": 0.07773681291385703,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.394696367703411
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.0304497693473955,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 6,
+            "dy": 7,
+            "strength": 0.47286146647586985,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.571876918778486
+          },
+          {
+            "dx": 7,
+            "dy": 7,
+            "strength": 0.4679657061733927,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.415765755886751
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.4642397408889216,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.028740616043557
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "strength": 0.45739259950688727,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.908745446171926
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 9.51290625867104,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "photo-gray",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.14262590000700112,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.311399968786643
+          },
+          {
+            "dx": 4,
+            "dy": 2,
+            "strength": 0.08022289043691881,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.233925629732618
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.06468023802418414,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.8823843513882625
+          },
+          {
+            "dx": 5,
+            "dy": 5,
+            "strength": 0.06312055098340631,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.243606846229593
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.093998980763656,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo-dark",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 7,
+            "dy": 7,
+            "strength": 0.09365435668321741,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.141872445191392
+          },
+          {
+            "dx": 4,
+            "dy": 0,
+            "strength": 0.07953891020910073,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.419617484844425
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "strength": 0.07856003385171287,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.021028590302208
+          },
+          {
+            "dx": 6,
+            "dy": 1,
+            "strength": 0.06713553068067611,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.176051127368038
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.024572862859592,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo-light",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 5,
+            "dy": 1,
+            "strength": 0.164404901570079,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.27788720712606
+          },
+          {
+            "dx": 5,
+            "dy": 3,
+            "strength": 0.1046570269719336,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.413612804070535
+          },
+          {
+            "dx": 5,
+            "dy": 2,
+            "strength": 0.09036761646795717,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.038979260175232
+          },
+          {
+            "dx": 3,
+            "dy": 4,
+            "strength": 0.08374876499585289,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.735453841983859
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.760831337512088,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo-blur",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 4,
+            "dy": 4,
+            "strength": 0.10573915915758969,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.2149489845567745
+          },
+          {
+            "dx": 4,
+            "dy": 5,
+            "strength": 0.07705488290939476,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.735418245170874
+          },
+          {
+            "dx": 4,
+            "dy": 3,
+            "strength": 0.07618704893150545,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.609780319430327
+          },
+          {
+            "dx": 4,
+            "dy": 2,
+            "strength": 0.0744259483871187,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.505415301575982
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.829578095166934,
+          "fecTried": 2,
+          "fecOk": 0
+        },
+        "name": "photo-contrast",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.49555887219352984,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.873453754601194
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "strength": 0.4944945176029297,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.615123390804166
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.4934388616073783,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.237155553077685
+          },
+          {
+            "dx": 7,
+            "dy": 1,
+            "strength": 0.4931411961404111,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.444136451018888
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 11.189700818737041,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "document",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "strength": 0.5342735501558461,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.684801069354465
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "strength": 0.5303631526108457,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.6287999941459255
+          },
+          {
+            "dx": 1,
+            "dy": 7,
+            "strength": 0.5231662901941105,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.067222702011643
+          },
+          {
+            "dx": 2,
+            "dy": 7,
+            "strength": 0.5210648628227285,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.140648529735431
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 7.799049920819866,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "gradient",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 7,
+            "dy": 0,
+            "strength": 0.5487891206222297,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.653802618424796
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.5453224367869459,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.54893289473217
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "strength": 0.5328819031724326,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.589404904933561
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "strength": 0.5294551840985199,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.652005327719252
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 8.343643443706892,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "solid-0",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 7,
+            "dy": 0,
+            "strength": 0.5153090436294024,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.310068700876208
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "strength": 0.5132636561197143,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.349021927888055
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.507643669412601,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.540815519534114
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "strength": 0.5050660051119006,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.315671804753045
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 11.019562571372528,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "solid-128",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 7,
+            "dy": 0,
+            "strength": 0.5299343869470805,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.891131929443809
+          },
+          {
+            "dx": 6,
+            "dy": 0,
+            "strength": 0.520405496699774,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 11.046564241734247
+          },
+          {
+            "dx": 0,
+            "dy": 7,
+            "strength": 0.5102522064811619,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.188843228443366
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "strength": 0.5064704334435765,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.188312886816304
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 10.896318573770476,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "solid-255",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "strength": 0.4749501584325724,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 11.091815812360666
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "strength": 0.46049725184751883,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.199125529834152
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.4557950954867915,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 11.146120300583078
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "strength": 0.4536451872576101,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 11.246306742250185
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 8.438884366539257,
+          "fecTried": 3,
+          "fecOk": 0
+        },
+        "name": "checker",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "strength": 0.056521692376662186,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.188764214750086
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "strength": 0.05360766307316989,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.326582601360355
+          },
+          {
+            "dx": 0,
+            "dy": 3,
+            "strength": 0.052952192972099583,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 6.047587678635374
+          },
+          {
+            "dx": 1,
+            "dy": 7,
+            "strength": 0.051649704333351046,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 7.149270220242027
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 6.435796697829319,
+          "fecTried": 3,
+          "fecOk": 0
+        },
+        "name": "alpha",
+        "quality": 80
+      },
+      {
+        "class": "B",
+        "officialError": "No complete watermark found",
+        "truePhaseRanked": false,
+        "ranked": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "strength": 0.4984673750453636,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 8.558158859406372
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "strength": 0.49446880504792334,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.259879365425403
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "strength": 0.48800995354448223,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 9.51915901241031
+          },
+          {
+            "dx": 7,
+            "dy": 0,
+            "strength": 0.4840563348769105,
+            "markerLocked": true,
+            "fecOk": 0,
+            "bestMarker": 10.074379611149677
+          }
+        ],
+        "markerLockRanked": true,
+        "oracleOk": false,
+        "anyPhaseOk": false,
+        "bestPhase": null,
+        "oracleError": "No complete periodic message",
+        "knownInspect": {
+          "markerLocked": true,
+          "bestMarker": 9.546108006700507,
+          "fecTried": 4,
+          "fecOk": 0
+        },
+        "name": "texture",
+        "quality": 80
+      }
+    ]
+  }
+}

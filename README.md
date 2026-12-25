@@ -26,6 +26,7 @@ npm run release
 - `packages/blind-watermark`：唯一对外包，提供浏览器和 Node 入口。
 - `packages/benchmark`：批量测试图片、干扰、指标和 JS / WASM 对照。
 - `examples/web`：React + Vite 测试台。需支持模块 Worker、OffscreenCanvas 和 createImageBitmap 的现代浏览器。
+- `docs/explorations`：尚未进入正式版本的算法探索档案。混合水印方向见 [`docs/explorations/hybrid-watermark/resume.md`](docs/explorations/hybrid-watermark/resume.md)。正式包仍是 3.1.1。
 
 根 `package-lock.json` 是工作区的安装依据。`review.md` 只保留在仓库内。
 

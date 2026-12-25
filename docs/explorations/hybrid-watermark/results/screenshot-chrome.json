@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-25",
+  "tool": "Headless Chrome 159.0.8154.113 via CDP Page.captureScreenshot",
+  "fixtures": 26,
+  "skipped": [
+    "example.png"
+  ],
+  "payloads": {
+    "short": "ORDER-1024 / 80 bit",
+    "full": "512 bit random seed 42+index",
+    "unmarked": 0
+  },
+  "checks": 1092,
+  "hybridReader": "readStaged",
+  "v31Reader": "official extract via carriers.v31.read",
+  "jpeg": "sharp JPEG quality 80, 4:2:0, applied after screenshot crop",
+  "variants": {
+    "full": "CSS 512, DPR 1, full image",
+    "crop": "from full screenshot, left=51 top=79 size=384",
+    "small": "CSS 410, DPR 1",
+    "smallCrop": "from small screenshot, left=37 top=49 size=320",
+    "retina": "CSS 320, DPR 2, 640 physical pixels",
+    "cropJPEG80": "crop then JPEG 80",
+    "smallJPEG80": "small screenshot then JPEG 80"
+  },
+  "originFullScreenshotMatchedSourcePixels": true,
+  "unexpected": [],
+  "results": {
+    "80": {
+      "full": {
+        "v31": 25,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "crop": {
+        "v31": 25,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "small": {
+        "v31": 25,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "smallCrop": {
+        "v31": 24,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [
+          "photo-contrast"
+        ],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "retina": {
+        "v31": 25,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "cropJPEG80": {
+        "v31": 10,
+        "hybrid": 19,
+        "lost": [],
+        "gained": [
+          "origin-gray",
+          "lenna-gray",
+          "lenna-contrast",
+          "photo",
+          "photo-gray",
+          "photo-contrast",
+          "gradient",
+          "solid-128",
+          "texture"
+        ],
+        "missBoth": [
+          "origin-light",
+          "photo-light",
+          "document",
+          "solid-0",
+          "solid-255",
+          "checker",
+          "alpha"
+        ]
+      },
+      "smallJPEG80": {
+        "v31": 7,
+        "hybrid": 8,
+        "lost": [
+          "origin-contrast",
+          "lenna"
+        ],
+        "gained": [
+          "photo-dark",
+          "gradient",
+          "solid-128"
+        ],
+        "missBoth": [
+          "origin-gray",
+          "origin-light",
+          "lenna-gray",
+          "lenna-light",
+          "lenna-contrast",
+          "photo",
+          "photo-gray",
+          "photo-light",
+          "photo-blur",
+          "photo-contrast",
+          "document",
+          "solid-0",
+          "solid-255",
+          "checker",
+          "alpha",
+          "texture"
+        ]
+      }
+    },
+    "512": {
+      "full": {
+        "v31": 25,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "crop": {
+        "v31": 25,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "small": {
+        "v31": 25,
+        "hybrid": 25,
+        "lost": [],
+        "gained": [],
+        "missBoth": [
+          "alpha"
+        ]
+      },
+      "smallCrop": {
+        "v31": 23,
+        "hybrid": 20,
+        "lost": [
+          "lenna-contrast",
+          "photo-dark",
+          "photo-blur"
+        ],
+        "gained": [],
+        "missBoth": [
+          "photo",
+          "photo-contrast",
+          "alpha"
+        ]
+      },
+      "retina": {
+        "v31": 24,
+        "hybrid": 23,
+        "lost": [
+          "photo"
+        ],
+        "gained": [],
+        "missBoth": [
+          "photo-contrast",
+          "alpha"
+        ]
+      },
+      "cropJPEG80": {
+        "v31": 0,
+        "hybrid": 14,
+        "lost": [],
+        "gained": [
+          "origin",
+          "origin-gray",
+          "origin-dark",
+          "origin-blur",
+          "lenna",
+          "lenna-gray",
+          "lenna-blur",
+          "photo",
+          "photo-gray",
+          "photo-dark",
+          "photo-blur",
+          "gradient",
+          "solid-128",
+          "texture"
+        ],
+        "missBoth": [
+          "origin-light",
+          "origin-contrast",
+          "lenna-dark",
+          "lenna-light",
+          "lenna-contrast",
+          "photo-light",
+          "photo-contrast",
+          "document",
+          "solid-0",
+          "solid-255",
+          "checker",
+          "alpha"
+        ]
+      },
+      "smallJPEG80": {
+        "v31": 0,
+        "hybrid": 2,
+        "lost": [],
+        "gained": [
+          "origin-dark",
+          "solid-128"
+        ],
+        "missBoth": [
+          "origin",
+          "origin-gray",
+          "origin-light",
+          "origin-blur",
+          "origin-contrast",
+          "lenna",
+          "lenna-gray",
+          "lenna-dark",
+          "lenna-light",
+          "lenna-blur",
+          "lenna-contrast",
+          "photo",
+          "photo-gray",
+          "photo-dark",
+          "photo-light",
+          "photo-blur",
+          "photo-contrast",
+          "document",
+          "gradient",
+          "solid-0",
+          "solid-255",
+          "checker",
+          "alpha",
+          "texture"
+        ]
+      }
+    },
+    "unmarked": {
+      "full": {
+        "v31Reject": 26,
+        "hybridReject": 26
+      },
+      "crop": {
+        "v31Reject": 26,
+        "hybridReject": 26
+      },
+      "small": {
+        "v31Reject": 26,
+        "hybridReject": 26
+      },
+      "smallCrop": {
+        "v31Reject": 26,
+        "hybridReject": 26
+      },
+      "retina": {
+        "v31Reject": 26,
+        "hybridReject": 26
+      },
+      "cropJPEG80": {
+        "v31Reject": 26,
+        "hybridReject": 26
+      },
+      "smallJPEG80": {
+        "v31Reject": 26,
+        "hybridReject": 26
+      }
+    }
+  },
+  "caveat": "本次截图脚本是一次性命令，没有单独入库。这里保存的是终端汇总，不是逐样本原始记录。"
+}

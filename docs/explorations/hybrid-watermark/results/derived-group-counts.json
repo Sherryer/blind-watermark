@@ -1,0 +1,3131 @@
+{
+  "note": "从原始 records 复算。photo = origin/lenna/photo 及其派生，共 18 张；synth = 其余 8 张。种子 42 与 9301 合计。",
+  "round1": {
+    "v31": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 49
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 37
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 2
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 50
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 32
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 101
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 0
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 22
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 34
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 22
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 35
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 0
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 50
+        },
+        "scale": {
+          "n": 52,
+          "exact": 52
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 41
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 556
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 35
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 23
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 2
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 18
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 59
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 0
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 8
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 20
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 8
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 21
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 0
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 36
+        },
+        "scale": {
+          "n": 36,
+          "exact": 36
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 27
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 368
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 14
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 42
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 0
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 14
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 14
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 188
+        }
+      }
+    },
+    "chroma420": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 50
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 18
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 1
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 50
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 40
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 119
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 0
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 1
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 39
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 1
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 40
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 0
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 50
+        },
+        "scale": {
+          "n": 52,
+          "exact": 52
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 44
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 537
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 18
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 1
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 26
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 77
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 0
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 1
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 25
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 1
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 26
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 0
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 36
+        },
+        "scale": {
+          "n": 36,
+          "exact": 36
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 30
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 377
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 0
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 14
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 42
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 0
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 0
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 14
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 160
+        }
+      }
+    },
+    "luma": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 45
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 44
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 37
+        },
+        "crop": {
+          "n": 52,
+          "exact": 49
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 34
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 34
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 106
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 34
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 104
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 29
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 90
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 36
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 36
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 36
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 34
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 31
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 29
+        },
+        "scale": {
+          "n": 52,
+          "exact": 33
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 31
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 23
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 677
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 33
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 30
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 28
+        },
+        "crop": {
+          "n": 36,
+          "exact": 34
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 24
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 72
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 24
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 72
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 22
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 69
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 24
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 17
+        },
+        "scale": {
+          "n": 36,
+          "exact": 23
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 19
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 15
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 472
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 12
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 9
+        },
+        "crop": {
+          "n": 16,
+          "exact": 15
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 10
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 10
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 34
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 10
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 32
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 7
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 21
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 12
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 12
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 7
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 12
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 10
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 7
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 12
+        },
+        "scale": {
+          "n": 16,
+          "exact": 10
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 12
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 8
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 205
+        }
+      }
+    },
+    "hybrid": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 48
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 30
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 18
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 37
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 31
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 96
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 14
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 52
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 8
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 25
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 37
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 20
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 8
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 28
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 18
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 9
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 48
+        },
+        "scale": {
+          "n": 52,
+          "exact": 50
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 27
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 583
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 34
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 24
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 14
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 28
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 23
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 68
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 10
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 36
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 4
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 14
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 14
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 4
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 12
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 6
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 34
+        },
+        "scale": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 17
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 409
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 6
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 4
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 9
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 8
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 28
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 4
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 16
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 4
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 11
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 4
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 3
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 10
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 174
+        }
+      }
+    }
+  },
+  "round3": {
+    "C4": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 41
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 34
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 31
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 31
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 95
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 29
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 86
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 26
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 76
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 34
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 28
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 24
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 29
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 26
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 45
+        },
+        "scale": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 44
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 20
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 654
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 31
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 28
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 25
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 24
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 72
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 23
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 68
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 20
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 62
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 20
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 22
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 31
+        },
+        "scale": {
+          "n": 36,
+          "exact": 32
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 30
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 15
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 490
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 10
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 6
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 7
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 23
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 18
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 14
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 10
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 4
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 4
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 5
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 164
+        }
+      }
+    },
+    "C5": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 44
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 32
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop": {
+          "n": 52,
+          "exact": 51
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 40
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 28
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 90
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 28
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 85
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 25
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 75
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 33
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 28
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 25
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 29
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 29
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 25
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 47
+        },
+        "scale": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 45
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 27
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 666
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 32
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 26
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop": {
+          "n": 36,
+          "exact": 35
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 26
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 22
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 68
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 22
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 66
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 21
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 62
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 20
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 21
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 33
+        },
+        "scale": {
+          "n": 36,
+          "exact": 32
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 31
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 16
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 487
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 12
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 6
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 22
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 19
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 4
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 13
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 10
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 5
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 7
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 4
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 11
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 179
+        }
+      }
+    },
+    "C6": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 44
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 33
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 41
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 30
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 94
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 28
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 84
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 25
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 71
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 34
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 28
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 23
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 28
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 23
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 48
+        },
+        "scale": {
+          "n": 52,
+          "exact": 50
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 46
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 26
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 671
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 32
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 27
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 27
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 24
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 72
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 22
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 66
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 21
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 59
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 19
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 19
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 34
+        },
+        "scale": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 32
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 18
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 497
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 12
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 6
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 22
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 18
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 4
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 12
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 10
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 4
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 4
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 8
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 174
+        }
+      }
+    },
+    "C7": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 48
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 33
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 29
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 42
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 32
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 102
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 28
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 87
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 20
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 58
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 39
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 29
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 19
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 31
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 19
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 48
+        },
+        "scale": {
+          "n": 52,
+          "exact": 50
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 30
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 679
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 34
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 27
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 29
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 24
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 73
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 22
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 69
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 16
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 47
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 25
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 15
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 24
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 16
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 34
+        },
+        "scale": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 20
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 496
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 6
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 13
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 8
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 29
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 18
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 4
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 11
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 4
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 7
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 3
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 10
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 183
+        }
+      }
+    },
+    "C8": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 48
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 34
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 22
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 46
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 31
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 101
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 28
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 83
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 9
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 19
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 40
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 28
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 4
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 30
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 27
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 6
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 48
+        },
+        "scale": {
+          "n": 52,
+          "exact": 50
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 36
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 639
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 34
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 28
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 19
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 32
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 24
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 73
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 22
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 66
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 5
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 9
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 26
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 1
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 23
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 3
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 34
+        },
+        "scale": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 22
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 457
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 6
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 3
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 7
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 28
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 6
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 17
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 4
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 10
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 3
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 7
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 5
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 3
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 14
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 182
+        }
+      }
+    },
+    "C9": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 50
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 32
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 7
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 49
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 33
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 106
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 25
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 79
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 1
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 1
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 41
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 28
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 32
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 26
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 49
+        },
+        "scale": {
+          "n": 52,
+          "exact": 52
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 48
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 35
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 612
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 26
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 5
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 26
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 78
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 20
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 62
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 27
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 22
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 25
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 20
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 35
+        },
+        "scale": {
+          "n": 36,
+          "exact": 36
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 22
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 442
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 6
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 2
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 13
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 7
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 28
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 5
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 17
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 1
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 1
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 7
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 6
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 14
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 14
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 13
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 170
+        }
+      }
+    },
+    "C10": {
+      "all": {
+        "clean": {
+          "n": 52,
+          "exact": 52
+        },
+        "jpeg90": {
+          "n": 52,
+          "exact": 50
+        },
+        "jpeg80": {
+          "n": 52,
+          "exact": 29
+        },
+        "jpeg70": {
+          "n": 52,
+          "exact": 1
+        },
+        "crop": {
+          "n": 52,
+          "exact": 52
+        },
+        "crop444q80": {
+          "n": 52,
+          "exact": 50
+        },
+        "crop90@51,79": {
+          "n": 52,
+          "exact": 40
+        },
+        "crops420-90": {
+          "n": 156,
+          "exact": 124
+        },
+        "crop80@51,79": {
+          "n": 52,
+          "exact": 9
+        },
+        "crops420-80": {
+          "n": 156,
+          "exact": 30
+        },
+        "crop70@51,79": {
+          "n": 52,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 156,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 52,
+          "exact": 42
+        },
+        "crop80@48,64": {
+          "n": 52,
+          "exact": 12
+        },
+        "crop70@48,64": {
+          "n": 52,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 52,
+          "exact": 42
+        },
+        "crop80@55,75": {
+          "n": 52,
+          "exact": 9
+        },
+        "crop70@55,75": {
+          "n": 52,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 52,
+          "exact": 51
+        },
+        "scale": {
+          "n": 52,
+          "exact": 51
+        },
+        "perspective": {
+          "n": 52,
+          "exact": 50
+        },
+        "perspective90": {
+          "n": 52,
+          "exact": 40
+        },
+        "allTests": {
+          "n": 988,
+          "exact": 580
+        }
+      },
+      "photo": {
+        "clean": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg90": {
+          "n": 36,
+          "exact": 36
+        },
+        "jpeg80": {
+          "n": 36,
+          "exact": 26
+        },
+        "jpeg70": {
+          "n": 36,
+          "exact": 1
+        },
+        "crop": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop444q80": {
+          "n": 36,
+          "exact": 36
+        },
+        "crop90@51,79": {
+          "n": 36,
+          "exact": 26
+        },
+        "crops420-90": {
+          "n": 108,
+          "exact": 82
+        },
+        "crop80@51,79": {
+          "n": 36,
+          "exact": 9
+        },
+        "crops420-80": {
+          "n": 108,
+          "exact": 28
+        },
+        "crop70@51,79": {
+          "n": 36,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 108,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 36,
+          "exact": 28
+        },
+        "crop80@48,64": {
+          "n": 36,
+          "exact": 10
+        },
+        "crop70@48,64": {
+          "n": 36,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 36,
+          "exact": 28
+        },
+        "crop80@55,75": {
+          "n": 36,
+          "exact": 9
+        },
+        "crop70@55,75": {
+          "n": 36,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 36,
+          "exact": 35
+        },
+        "scale": {
+          "n": 36,
+          "exact": 35
+        },
+        "perspective": {
+          "n": 36,
+          "exact": 34
+        },
+        "perspective90": {
+          "n": 36,
+          "exact": 26
+        },
+        "allTests": {
+          "n": 684,
+          "exact": 411
+        }
+      },
+      "synth": {
+        "clean": {
+          "n": 16,
+          "exact": 16
+        },
+        "jpeg90": {
+          "n": 16,
+          "exact": 14
+        },
+        "jpeg80": {
+          "n": 16,
+          "exact": 3
+        },
+        "jpeg70": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop": {
+          "n": 16,
+          "exact": 16
+        },
+        "crop444q80": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop90@51,79": {
+          "n": 16,
+          "exact": 14
+        },
+        "crops420-90": {
+          "n": 48,
+          "exact": 42
+        },
+        "crop80@51,79": {
+          "n": 16,
+          "exact": 0
+        },
+        "crops420-80": {
+          "n": 48,
+          "exact": 2
+        },
+        "crop70@51,79": {
+          "n": 16,
+          "exact": 0
+        },
+        "crops420-70": {
+          "n": 48,
+          "exact": 0
+        },
+        "crop90@48,64": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@48,64": {
+          "n": 16,
+          "exact": 2
+        },
+        "crop70@48,64": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop90@55,75": {
+          "n": 16,
+          "exact": 14
+        },
+        "crop80@55,75": {
+          "n": 16,
+          "exact": 0
+        },
+        "crop70@55,75": {
+          "n": 16,
+          "exact": 0
+        },
+        "rotate": {
+          "n": 16,
+          "exact": 16
+        },
+        "scale": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective": {
+          "n": 16,
+          "exact": 16
+        },
+        "perspective90": {
+          "n": 16,
+          "exact": 14
+        },
+        "allTests": {
+          "n": 304,
+          "exact": 169
+        }
+      }
+    }
+  }
+}
