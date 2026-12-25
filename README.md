@@ -1,6 +1,6 @@
 # blind-watermark
 
-这是 `blind-watermark` 的开发仓库。对外包为 `blind-watermark@3.0.0`，用法、容量和测试边界见 [`packages/blind-watermark/README.md`](packages/blind-watermark/README.md)。3.0 不兼容旧格式。
+这是 `blind-watermark` 的开发仓库。对外包为 `blind-watermark@3.1.0`，用法、容量和测试边界见 [`packages/blind-watermark/README.md`](packages/blind-watermark/README.md)。3.1 沿用 3.0 格式，不兼容 1.x 和 2.x。
 
 ## 开发工作区
 使用 Node.js 22.12+ 和 npm 10，从仓库根目录执行：
@@ -49,6 +49,7 @@ npm run preview:pages
 工作流只上传 `examples/web/dist/`，不用提交构建产物，也不会触发 npm 发包。
 
 ## 浏览器测试
+- 3.1 的可选口令由实验室和对外包共用 `packages/blind-watermark/src/payload.ts` 实现。在安全上下文中，对 `blind-watermark:mask:v1:` 加完整口令做 SHA-512，按正文长度异或。容量由核心决定，当前最多 64 字节；未来正文超出掩码长度时，从掩码开头循环使用。写入在分片和纠错前处理，提取在水印校验后还原。相同口令复用同一掩码，不提供保密或身份验证。实验室留空代表省略参数，API 显式传空字符串会报错。
 - 默认 JS、自动并行、标准 PNG。保持图片和水印内容不变，每次只切换一个参数重新生成。页面保留各配置最近一次的时间、文件大小、PSNR 和误码数。首次包含线程启动、模块加载或编译，建议分别预热再比较。
 - 自动模式在不少于 1,048,576 像素的图片上按完整块行分片，写入最多使用 4 个 Worker（含协调线程），按全图位置计算正文和导频相位。小图或不支持嵌套 Worker 时只用一个。提取仍由单个 Worker 完成。
 - 标准 PNG 使用浏览器编码器。快速 PNG 直接封装 RGBA，不压缩数据，约每像素 4 字节，适合本地实验或延迟优先的场景。两者均无损，但标准路径多一次画布写回，半透明像素可能受预乘取整影响。

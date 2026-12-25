@@ -3,9 +3,10 @@ import { createRoot } from 'react-dom/client';
 import {
   Activity, CheckCircle2, ChevronDown, Crop, Expand, Github, Grid2x2, ImageDown,
   MoveHorizontal, Play, RotateCw, ScanLine, ShieldCheck, SlidersHorizontal, Square,
-  Sun, Waves, X, XCircle, Blend, Dices,
+  Sun, Waves, X, XCircle, Blend, Dices, Eye, EyeOff,
 } from 'lucide-react';
 import { capacity } from '@watermark/core';
+import { validPassword } from '../../../packages/blind-watermark/src/payload.ts';
 import sample from '../../../tools/examplePic.jpeg?url';
 import large from '../../../originBig.png?url';
 import Preview from './Preview.jsx';
@@ -34,12 +35,13 @@ function Result({ result, reference }) {
   const { bits, engine, times } = result;
   if (!times) return null;
   const count = bits && reference?.length === bits.length ? errors(reference, bits) : null;
-  const failed = !bits || (reference && count !== 0);
-  const title = result.effect ? '干扰后' : reference ? '写入后' : '';
-  return <section className={`result ${failed ? 'failed' : ''}`} role="status">
+  const failed = reference ? count !== 0 : !bits;
+  const title = reference
+    ? `${result.effect ? '干扰后' : '写入后'}${failed ? '还原失败' : '完整还原'}`
+    : (failed ? '提取失败' : '提取成功');
+  return <section className={failed ? 'result failed' : 'result'} role="status">
     <div className="line">
-      <strong>{failed ? <XCircle /> : <CheckCircle2 />}{title}
-        {failed ? '未能完整还原' : reference ? '完整还原' : '提取结果 · 未验证'}</strong>
+      <strong>{failed ? <XCircle /> : <CheckCircle2 />}{title}</strong>
       <small>{engines[engine]} · {result.effect && `干扰 ${ms(times.disturb)} · `}提取 {ms(times.extract)}</small>
     </div>
     {!failed && <div className="line decoded">
@@ -47,7 +49,7 @@ function Result({ result, reference }) {
       <details><summary>{reference ? `误码 ${count} / ${bits.length} bit · BER 0%` : `${bits.length} bit`}</summary>
         <code>{bits.join('')}</code></details>
     </div>}
-    {failed && <p>{result.effect ? '可下载干扰图检查，或减弱干扰后重试。' : '没有读到与写入内容一致的完整水印。'}</p>}
+    {failed && <p>{result.effect ? '可下载干扰图检查，或减弱干扰后重试。' : '没有读到完整水印，请检查图片。'}</p>}
   </section>;
 }
 
@@ -56,7 +58,7 @@ function Timing({ runs }) {
   return <article>
     <h2><Activity /> 生成耗时 <small>含 Worker 通信，不含回读</small></h2>
     {runs.map(item => <div key={item.key} className="comparison line">
-      <div>{item.key}<small>{item.size} · {item.quality || '未验证'}</small></div>
+      <div>{item.key}<small>{item.size}{item.quality && ` · ${item.quality}`}</small></div>
       <b>{ms(item.total)}</b>
     </div>)}
     {run ? <>
@@ -76,6 +78,8 @@ function Lab() {
   const [parallel, setParallel] = useState('auto');
   const [png, setPng] = useState('standard');
   const [text, setText] = useState('Sherry Watermark');
+  const [password, setPassword] = useState('');
+  const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [marked, setMarked] = useState(null);
@@ -91,7 +95,9 @@ function Lab() {
   const bits = encode(text);
   const n = bits.length;
   const capacityBits = input ? capacity(input.width, input.height) : 0;
-  const valid = embed ? n > 0 && n <= capacityBits : !!input;
+  const validPayload = n > 0 && n <= capacityBits;
+  const validCode = !password || validPassword(password);
+  const valid = validCode && (embed ? validPayload : !!input);
   const showTest = test && ['test', 'wipe', 'pair'].includes(view);
   const changed = test && (test.effect.type !== effect.type || test.effect.value !== effect.value);
   const selected = effects[effect.type];
@@ -154,6 +160,7 @@ function Lab() {
     try {
       worker.current ??= new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
       const thread = worker.current;
+      const options = { engine, effect, password: password || undefined };
       thread.onerror = event => stop(event.message || 'Worker 启动失败，请检查浏览器支持情况');
       thread.onmessage = ({ data }) => {
         if (thread !== worker.current) return;
@@ -180,28 +187,28 @@ function Lab() {
         } else {
           setClean({ ...data, engine });
           if (data.metrics) {
-            const quality = `${data.metrics.psnr.toFixed(2)} dB · ${bits.length === data.bits.length
-              ? `${errors(bits, data.bits)} 位误码` : '长度不一致'}`;
+            const quality = `${data.metrics.psnr.toFixed(2)} dB · ${bits.length === data.bits?.length
+              ? `${errors(bits, data.bits)} 位误码` : '还原失败'}`;
             setRuns(([latest, ...others]) => [{ ...latest, quality }, ...others]);
           }
-          if (requestedTest) {
+          if (requestedTest && data.bits) {
             attack = true;
             setBusy('正在生成干扰图');
-            thread.postMessage({ action: 'disturb', engine, source: pngSource, effect });
+            thread.postMessage({ ...options, action: 'disturb', source: pngSource });
             return;
           }
         }
         setBusy('');
       };
-      thread.postMessage({ action: attack ? 'disturb' : mode, engine, source: attack ? marked : input.blob,
-        bits: !attack && embed ? bits : undefined, effect,
+      thread.postMessage({ ...options, action: attack ? 'disturb' : mode, source: attack ? marked : input.blob,
+        bits: !attack && embed ? bits : undefined,
         parallel: parallel === 'auto', fast: png === 'fast' });
     } catch (e) { stop(e.message); }
   }
 
   return <>
     <header><div className="wrap line">
-      <h1><span><Waves /></span>盲水印实验室 <small>v3.0</small></h1>
+      <h1><span><Waves /></span>盲水印实验室 <small>v3.1</small></h1>
       <div className="line"><strong className="local"><ShieldCheck /> 图片仅在本地处理</strong>
         <a href="https://github.com/Sherryer/blind-watermark" target="_blank" rel="noreferrer"
           aria-label="GitHub 仓库"><Github /></a>
@@ -233,8 +240,22 @@ function Lab() {
             <label className="label line" htmlFor="payload">水印内容 <small>UTF-8 · {n / 8} / {capacityBits / 8} 字节</small></label>
             <textarea id="payload" rows="2" maxLength={256} disabled={!!busy} value={text}
               onChange={e => { reset(); setText(e.target.value); }} />
-            {input && !valid && <p className="bad">{!capacityBits ? '图片短边至少 128 像素' : n ? '内容过长' : '请输入水印内容'}</p>}
-          </> : <p>选择含 3.0 水印的图片，无需原图、内容长度或变形参数。不读取旧版水印。</p>}
+            {input && !validPayload && <p className="bad">{!capacityBits ? '图片短边至少 128 像素' : n ? '内容过长' : '请输入水印内容'}</p>}
+          </> : <p>选择含 3.x 水印的图片。写入时设置了口令，请在下方输入相同口令。</p>}
+          <label className="label line" htmlFor="password">混淆口令（可选）<small>4–8 位，区分大小写</small></label>
+          <div className="passcode">
+            <input id="password" type={visible ? 'text' : 'password'} value={password} disabled={!!busy}
+              autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="英文字母或数字，留空不使用"
+              aria-invalid={!validCode} aria-describedby="password-note"
+              onChange={e => { reset(); setPassword(e.target.value); }} />
+            <button aria-label={visible ? '隐藏口令' : '显示口令'} onClick={() => setVisible(!visible)}>
+              {visible ? <EyeOff /> : <Eye />}
+            </button>
+          </div>
+          <p id="password-note" className={validCode ? '' : 'bad'} aria-live="polite">
+            {!validCode ? '请输入 4–8 位英文字母或数字，或清空口令。' :
+              embed && '仅遮挡原文，不加密，不占用水印容量。'}
+          </p>
           <details className="advanced">
             <summary><SlidersHorizontal />高级设置 <small>{engines[engine]}{embed && ` · ${parallel === 'auto' ? '自动并行' : '单线程'} · ${png === 'fast' ? '快速' : '标准'} PNG`}</small><ChevronDown /></summary>
             <div className="controls">

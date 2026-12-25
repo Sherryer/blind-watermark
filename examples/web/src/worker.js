@@ -1,5 +1,6 @@
 import { engineFor } from './engine.js';
 import { embedFrame, workerCount } from './parallel.js';
+import { maskBits, passwordMask } from '../../../packages/blind-watermark/src/payload.ts';
 import { fastPng } from './png.js';
 import { adjust, geometry, quality } from './experiment.js';
 
@@ -76,7 +77,7 @@ async function disturb(ctx, { type, value }) {
   return canvas.convertToBlob();
 }
 
-async function run({ action, engine, source, bits, effect, parallel, fast }) {
+async function run({ action, engine, source, bits, effect, parallel, fast, password }) {
   if (typeof OffscreenCanvas === 'undefined' || typeof createImageBitmap === 'undefined') {
     throw new Error('此浏览器不支持 Worker 画布，请使用新版 Chrome 或 Edge');
   }
@@ -87,6 +88,8 @@ async function run({ action, engine, source, bits, effect, parallel, fast }) {
     times[key] = now - last;
     last = now;
   }
+  if (password && !globalThis.crypto?.subtle) throw new Error('使用口令需要通过 HTTPS 或 localhost 打开实验室');
+  const mask = await passwordMask(password);
   const api = await engineFor(engine);
   lap('init');
   let original, disturbed;
@@ -96,7 +99,7 @@ async function run({ action, engine, source, bits, effect, parallel, fast }) {
     original = pixels(ctx);
     lap('read');
     const count = workerCount(original.width, original.height, parallel, navigator.hardwareConcurrency);
-    const marked = await embedFrame(api, original, bits, engine, count);
+    const marked = await embedFrame(api, original, maskBits(bits, mask), engine, count);
     lap('core');
     if (!fast) ctx.putImageData(new ImageData(marked.data, marked.width, marked.height), 0, 0);
     lap('write');
@@ -120,12 +123,13 @@ async function run({ action, engine, source, bits, effect, parallel, fast }) {
   try {
     result = api.extract(frame);
   } catch (error) {
+    // A missing watermark is a completed read with no bits, not a Worker error.
     if (!(error instanceof RangeError)) throw error;
-    if (!disturbed) throw new Error('未能读取完整的 3.0 水印');
   }
+  const recovered = result && maskBits(result.bits, mask);
   lap('extract');
   const metrics = original ? quality(original.data, frame.data) : undefined;
-  self.postMessage({ phase: 'done', times, bits: result?.bits, metrics }, result ? [result.bits.buffer] : []);
+  self.postMessage({ phase: 'done', times, bits: recovered, metrics }, recovered ? [recovered.buffer] : []);
 }
 
 self.onmessage = ({ data }) => {

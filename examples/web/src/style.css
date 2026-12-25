@@ -46,7 +46,12 @@ article { background: white; border-radius: 16px; padding: 20px; min-width: 0; b
 .settings > .tabs button { padding: 9px; font-size: 14px; }
 .effects h2 { margin-bottom: 16px; }
 .label { display: flex; margin: 18px 0 7px; font-weight: 600; font-size: 13px; }
-textarea, input[type=number] { display: block; width: 100%; border: 1px solid #cdd8dc; padding: 10px 12px; resize: vertical; border-radius: 8px; }
+textarea, input[type=number], .passcode input { display: block; width: 100%; border: 1px solid #cdd8dc; padding: 10px 12px; resize: vertical; border-radius: 8px; }
+.passcode { position: relative; }
+.passcode input { padding-right: 44px; }
+.passcode input[aria-invalid=true] { border-color: #b33d26; }
+.passcode button { position: absolute; top: 3px; right: 3px; bottom: 3px; color: var(--quiet); }
+#password-note { margin-top: 5px; }
 .primary { width: 100%; padding: 12px; margin-top: 19px; color: white; background: var(--accent); border-radius: 9px; }
 .primary:not(:disabled):hover { color: white; background: #045c50; }
 .primary.attack { background: #173449; }

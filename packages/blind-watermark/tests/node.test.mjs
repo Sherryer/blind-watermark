@@ -1,7 +1,31 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { capacity, embed, extract } from '../dist/node.js';
+
+test('3.1 mask uses the entire password and keeps the 3.0 byte format', async () => {
+  const input = await sharp({ create: { width: 128, height: 128, channels: 3, background: '#777' } })
+    .png().toBuffer();
+  const marked = await embed(input, 'ABCD', { password: '123456' });
+  const mask = createHash('sha512').update('blind-watermark:mask:v1:123456').digest();
+  const masked = Buffer.from(Buffer.from('ABCD').map((byte, i) => byte ^ mask[i]));
+  assert.deepEqual(await extract(marked), masked);
+  assert.deepEqual(await embed(input, masked), marked);
+  assert.deepEqual(await extract(marked, { password: '123456', engine: 'js' }), Buffer.from('ABCD'));
+  for (const password of ['1234', '123499']) {
+    const bytes = await extract(marked, { password });
+    assert.equal(bytes.length, 4);
+    assert.notDeepEqual(bytes, Buffer.from('ABCD'));
+  }
+});
+
+test('invalid passwords reject before image processing instead of disabling obfuscation', async () => {
+  for (const password of ['', 'abc', '123456789', 'a b2', 'ab12!', '密码密码', 'abcd\n', null, 1234]) {
+    await assert.rejects(embed(Buffer.alloc(0), 'ABCD', { password }), /password/);
+    await assert.rejects(extract(Buffer.alloc(0), { password }), /password/);
+  }
+});
 
 test('PNG Buffer round trip across engines preserves dimensions and alpha', async () => {
   const input = await sharp({ create: {
@@ -49,6 +73,7 @@ test('oversized payload and undersized images fail with a clear error', async ()
   const image = await sharp({ create: { width: 256, height: 256, channels: 3, background: '#111' } }).png().toBuffer();
   await assert.rejects(embed(small, 'Hi'), RangeError);
   await assert.rejects(embed(image, 'x'.repeat(65)), RangeError);
+  await assert.rejects(embed(image, 'x'.repeat(65), { password: 'Ab12' }), /512 bits/);
   assert.equal(capacity(127, 512), 0);
   assert.equal(capacity(128, 128), 128);
   assert.equal(capacity(1024, 255), 128);

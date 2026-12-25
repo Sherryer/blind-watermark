@@ -1,7 +1,7 @@
 import * as js from '@watermark/core';
 import { bitsToBytes, capacity as coreCapacity } from '@watermark/core';
 import { createWasmEngine } from '@watermark/core/wasm';
-import { engineName, payloadBits, type EngineName, type Payload } from './payload.js';
+import { engineName, maskBits, passwordMask, payloadBits, type EngineName, type Payload } from './payload.js';
 import { fastPng } from './png.js';
 
 export type { EngineName, Payload };
@@ -21,6 +21,8 @@ export type ImageSource = Blob | ImageData | ImageBitmap | HTMLImageElement | Rg
 export interface BrowserOptions {
   engine?: EngineName;
   fastPng?: boolean;
+  /** Optional obfuscation, not encryption. 4–8 ASCII letters/digits, case-sensitive. Wrong passwords are not detected. */
+  password?: string;
 }
 
 interface Kernel {
@@ -98,13 +100,15 @@ async function writePng(image: RgbaImage, fast: boolean): Promise<Blob> {
 
 /** Embed payload into an image and return a PNG Blob. */
 export async function embed(image: ImageSource, payload: Payload, options: BrowserOptions = {}): Promise<Blob> {
+  const mask = await passwordMask(options.password);
   const api = await load(engineName(options.engine));
-  const marked = api.embed(await readImage(image), payloadBits(payload));
+  const marked = api.embed(await readImage(image), maskBits(payloadBits(payload), mask));
   return writePng(marked, options.fastPng === true);
 }
 
 /** Extract payload bytes from a watermarked image. */
 export async function extract(image: ImageSource, options: BrowserOptions = {}): Promise<Uint8Array> {
+  const mask = await passwordMask(options.password);
   const api = await load(engineName(options.engine));
-  return bitsToBytes(api.extract(await readImage(image)).bits);
+  return bitsToBytes(maskBits(api.extract(await readImage(image)).bits, mask));
 }

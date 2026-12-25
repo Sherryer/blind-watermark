@@ -29,4 +29,32 @@ test('browser RGBA embed returns PNG and extract recovers the payload', async ()
 test('browser rejects empty payload and unknown engines', async () => {
   await assert.rejects(embed(frame(), '', { engine: 'js' }), RangeError);
   await assert.rejects(embed(frame(), 'Hi', { engine: 'other' }), RangeError);
+  await assert.rejects(embed(frame(), 'Hi', { password: 'bad' }), /password/);
+  await assert.rejects(extract(frame(), { password: '' }), /password/);
+});
+
+test('passwords preserve both capacities across browser JS, Node WASM and cropping', async () => {
+  const password = 'aB12';
+  const text = '盲水印测试A'; // 16 UTF-8 bytes
+  const options = { password, engine: 'js', fastPng: true };
+  const small = await embed(frame(128, 128), text, options);
+  assert.deepEqual(await readNode(Buffer.from(await small.arrayBuffer()), { password }), Buffer.from(text));
+  await assert.rejects(embed(frame(128, 128), text + 'B', options), RangeError);
+
+  const image = await embed(frame(), text, options);
+  const crop = await sharp(Buffer.from(await image.arrayBuffer()))
+    .extract({ left: 33, top: 51, width: 135, height: 135 }).png().toBuffer();
+  assert.deepEqual(await readNode(crop, { password }), Buffer.from(text));
+  assert.notDeepEqual(await readNode(crop, { password: 'ab12' }), Buffer.from(text));
+
+  const binary = Buffer.alloc(64, 0xff);
+  const marked = await writeNode(Buffer.from(await image.arrayBuffer()), binary, { password: '00001234' });
+  assert.deepEqual(binary, Buffer.alloc(64, 0xff));
+  const data = await sharp(marked).ensureAlpha().raw().toBuffer();
+  const raw = { width: 256, height: 256, data };
+  const masked = await extract(raw, { engine: 'js' });
+  assert.equal(masked.length, 64);
+  assert.notDeepEqual(masked.subarray(0, 32), masked.subarray(32));
+  const recovered = await extract(raw, { engine: 'js', password: '00001234' });
+  assert.deepEqual(Buffer.from(recovered), binary);
 });

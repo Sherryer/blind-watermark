@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - 'examples/web/**'
+      - 'packages/blind-watermark/src/payload.ts'
       - 'packages/core/**'
       - 'package*.json'
       - 'originBig.png'

@@ -32,6 +32,12 @@ test('UTF-8 payload uses byte length and MSB-first ordering', () => {
   assert.equal(decode(Uint8Array.of(1, 0)), '10');
 });
 
+test('masked or binary bytes remain legible without assuming a wrong password', () => {
+  assert.equal(decode(Uint8Array.of(1, 1, 1, 1, 1, 1, 1, 1)), '十六进制：ff');
+  assert.equal(decode(encode('A\0B')), '十六进制：41 00 42');
+  assert.equal(decode(encode(' ')), '十六进制：20');
+});
+
 test('BER counts bit errors and rejects length mismatch', () => {
   assert.equal(errors(encode('A'), encode('B')), 2);
   assert.throws(() => errors(encode('A'), encode('BC')));

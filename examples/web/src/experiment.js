@@ -7,7 +7,14 @@ export function decode(bits) {
   if (bits.length % 8) return bits.join('');
   const bytes = new Uint8Array(bits.length / 8);
   bits.forEach((bit, i) => { bytes[i >> 3] |= bit << (7 - i % 8); });
-  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);
+  // Binary or still-masked bytes need not be displayable UTF-8.
+  try {
+    const text = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(bytes);
+    if (text.trim() && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/.test(text)) return text;
+  } catch (error) {
+    if (!(error instanceof TypeError)) throw error;
+  }
+  return `十六进制：${Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(' ')}`;
 }
 
 export function errors(expected, actual) {
