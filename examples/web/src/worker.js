@@ -2,7 +2,7 @@ import { engineFor } from './engine.js';
 import { embedFrame, workerCount } from './parallel.js';
 import { maskBits, passwordMask } from '../../../packages/blind-watermark/src/payload.ts';
 import { fastPng } from './png.js';
-import { adjust, geometry, quality } from './experiment.js';
+import { adjust, attackSteps, geometry, quality, warpDistort } from './experiment.js';
 
 async function draw(blob) {
   const bitmap = await createImageBitmap(blob);
@@ -22,11 +22,20 @@ const pixels = ctx => ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height
 async function disturb(ctx, { type, value }) {
   const { canvas } = ctx;
   const { width, height } = canvas;
+  if (type === 'distort') {
+    const frame = pixels(ctx);
+    const output = new OffscreenCanvas(width, height);
+    const target = output.getContext('2d');
+    target.putImageData(new ImageData(warpDistort(frame.data, width, height, value), width, height), 0, 0);
+    return output.convertToBlob();
+  }
   const size = geometry(width, height, type, value);
   if (size) {
     const output = new OffscreenCanvas(size.width, size.height);
     const target = output.getContext('2d');
     if (type === 'rotate') {
+      target.fillStyle = '#111827';
+      target.fillRect(0, 0, size.width, size.height);
       target.translate(size.width / 2, size.height / 2);
       target.rotate(size.angle);
       target.drawImage(canvas, -width / 2, -height / 2);
@@ -109,9 +118,11 @@ async function run({ action, engine, source, bits, effect, parallel, fast, passw
     // not the in-memory image, and is deliberately outside generation time.
     self.postMessage({ phase: 'generated', blob: source, times, count });
   } else if (action === 'disturb') {
-    disturbed = await disturb(await draw(source), effect);
-    if (effect.type === 'jpeg' && disturbed.type !== 'image/jpeg') throw new Error('浏览器未能生成 JPEG');
-    source = disturbed;
+    for (const step of attackSteps(effect)) {
+      disturbed = await disturb(await draw(source), step);
+      if (step.type === 'jpeg' && disturbed.type !== 'image/jpeg') throw new Error('浏览器未能生成 JPEG');
+      source = disturbed;
+    }
     lap('disturb');
   }
   const frame = pixels(await draw(source));

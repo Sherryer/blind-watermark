@@ -76,10 +76,14 @@ textarea, input[type=number], .passcode input { display: block; width: 100%; bor
 .result strong { display: inline-flex; gap: 7px; align-items: center; color: var(--accent); font-size: 16px; }
 .result.failed { background: #fff2ec; border-color: #f7d3c1; }
 .result.failed strong { color: #ac4115; }
-.options { display: grid; gap: 7px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.options { display: grid; gap: 7px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .options button { border: 1px solid var(--line); flex-direction: column; font-size: 12px; padding: 9px 1px; gap: 4px; white-space: nowrap; }
 .options button svg { width: 18px; height: 18px; }
 .options button[aria-pressed=true] { border-color: #54ad99; color: var(--accent); background: #effaf6; }
+.combos { margin-top: 18px; }
+.combos .label { margin-top: 0; }
+.combo-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.combo-options button { flex-direction: row; justify-content: flex-start; padding: 9px 10px; }
 .adjust { margin-top: 18px; font-size: 13px; }
 .adjust b { color: var(--accent); font-size: 15px; }
 .adjust input { width: 100%; margin: 9px 0 0; accent-color: var(--accent); }

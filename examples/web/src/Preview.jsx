@@ -3,7 +3,7 @@ import {
   ArrowDownToLine, ChevronsLeftRight, Columns2, FileImage, Image as ImageIcon,
   Maximize2, SplitSquareHorizontal, Upload,
 } from 'lucide-react';
-import { effects, previewBounds } from './experiment.js';
+import { attackLabel, previewBounds } from './experiment.js';
 import './preview.css';
 
 function useBlobURL(blob) {
@@ -62,9 +62,8 @@ export default function Preview({ input, marked, test, view, onView, busy, onFil
   const testURL = useBlobURL(test?.disturbed);
   const source = { ...input, url: sourceURL, label: '原图' };
   const clean = { ...input, blob: marked, url: markedURL, label: '水印图' };
-  const effect = test && effects[test.effect.type];
   const attacked = test && { ...test, blob: test.disturbed, url: testURL,
-    label: `${effect.name} ${test.effect.value}${effect.unit}` };
+    label: attackLabel(test.effect) };
   const comparing = view === 'pair' || view === 'wipe';
   const before = test ? clean : source;
   const after = comparing ? attacked || clean : { source, marked: clean, test: attacked }[view];

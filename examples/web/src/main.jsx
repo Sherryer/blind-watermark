@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Activity, CheckCircle2, ChevronDown, Crop, Expand, Github, Grid2x2, ImageDown,
-  MoveHorizontal, Play, RotateCw, ScanLine, ShieldCheck, SlidersHorizontal, Square,
+  Layers, Move3d, MoveHorizontal, Play, RotateCw, ScanLine, ShieldCheck, SlidersHorizontal, Square,
   Sun, Waves, X, XCircle, Blend, Dices, Eye, EyeOff,
 } from 'lucide-react';
 import { capacity } from '@watermark/core';
@@ -10,7 +10,7 @@ import { validPassword } from '../../../packages/blind-watermark/src/payload.ts'
 import sample from '../../../tools/examplePic.jpeg?url';
 import large from '../../../originBig.png?url';
 import Preview from './Preview.jsx';
-import { comparisonView, decode, effects, encode, errors } from './experiment.js';
+import { attackLabel, combos, comparisonView, decode, effects, encode, errors } from './experiment.js';
 import './style.css';
 
 const ms = n => `${n.toFixed(1)} ms`;
@@ -21,7 +21,7 @@ const stages = {
   core: '水印计算', write: '写回画布', png: '编码 PNG',
 };
 
-const icons = { crop: Crop, rotate: RotateCw, scale: Expand, stretch: MoveHorizontal, jpeg: ImageDown,
+const icons = { crop: Crop, rotate: RotateCw, scale: Expand, stretch: MoveHorizontal, distort: Move3d, jpeg: ImageDown,
   light: Sun, mask: Square, mosaic: Grid2x2, blur: Blend, noise: Dices };
 
 function Tabs({ choices, value, onChange, disabled }) {
@@ -88,6 +88,7 @@ function Lab() {
   const [view, setView] = useState('source');
   const [runs, setRuns] = useState([]);
   const [effect, setEffect] = useState({ type: 'mosaic', value: effects.mosaic.initial });
+  const [combo, setCombo] = useState('');
   const preview = useRef(null);
   const worker = useRef(null);
   const loadId = useRef(0);
@@ -99,8 +100,10 @@ function Lab() {
   const validCode = !password || validPassword(password);
   const valid = validCode && (embed ? validPayload : !!input);
   const showTest = test && ['test', 'wipe', 'pair'].includes(view);
-  const changed = test && (test.effect.type !== effect.type || test.effect.value !== effect.value);
+  const attack = combo ? { type: 'combo', id: combo } : effect;
   const selected = effects[effect.type];
+  const changed = test && (test.effect.type !== attack.type || test.effect.id !== attack.id ||
+    test.effect.value !== attack.value);
 
   function reset(keepRuns = false) {
     setError('');
@@ -108,6 +111,7 @@ function Lab() {
     setClean(null);
     setTest(null);
     setMarked(null);
+    setCombo('');
     if (!keepRuns) setRuns([]);
   }
 
@@ -150,17 +154,17 @@ function Lab() {
   function run(action) {
     if (busy || !valid) return;
     const requestedTest = action === 'disturb';
-    let attack = requestedTest && !!marked;
+    let attacking = requestedTest && !!marked;
     let pngSource = marked;
-    if (!attack) reset(true);
+    if (!attacking) reset(true);
     else setError('');
-    setBusy(attack ? '正在生成干扰图' : embed ? '正在生成 PNG' : '提取中');
+    setBusy(attacking ? '正在生成干扰图' : embed ? '正在生成 PNG' : '提取中');
     if (window.matchMedia('(max-width: 900px)').matches) preview.current.scrollIntoView({ block: 'start' });
     const start = performance.now();
     try {
       worker.current ??= new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
       const thread = worker.current;
-      const options = { engine, effect, password: password || undefined };
+      const options = { engine, effect: attack, password: password || undefined };
       thread.onerror = event => stop(event.message || 'Worker 启动失败，请检查浏览器支持情况');
       thread.onmessage = ({ data }) => {
         if (thread !== worker.current) return;
@@ -177,12 +181,12 @@ function Lab() {
           return;
         }
         if (data.phase === 'disturbed') {
-          setTest({ ...data, engine, effect });
-          setView(comparisonView(effect.type));
+          setTest({ ...data, engine, effect: attack });
+          setView(comparisonView(attack));
           setBusy('正在从干扰图提取');
           return;
         }
-        if (attack) {
+        if (attacking) {
           setTest(current => ({ ...current, ...data }));
         } else {
           setClean({ ...data, engine });
@@ -192,7 +196,7 @@ function Lab() {
             setRuns(([latest, ...others]) => [{ ...latest, quality }, ...others]);
           }
           if (requestedTest && data.bits) {
-            attack = true;
+            attacking = true;
             setBusy('正在生成干扰图');
             thread.postMessage({ ...options, action: 'disturb', source: pngSource });
             return;
@@ -200,8 +204,8 @@ function Lab() {
         }
         setBusy('');
       };
-      thread.postMessage({ ...options, action: attack ? 'disturb' : mode, source: attack ? marked : input.blob,
-        bits: !attack && embed ? bits : undefined,
+      thread.postMessage({ ...options, action: attacking ? 'disturb' : mode, source: attacking ? marked : input.blob,
+        bits: !attacking && embed ? bits : undefined,
         parallel: parallel === 'auto', fast: png === 'fast' });
     } catch (e) { stop(e.message); }
   }
@@ -221,7 +225,7 @@ function Lab() {
           {error && <p role="alert" className="bad">{error}</p>}
           <Result result={showTest ? test : clean} reference={embed ? bits : null} />
           {showTest && <div className="metrics">
-            <span>干扰方式 <b>{effects[test.effect.type].name} {test.effect.value}{effects[test.effect.type].unit}</b></span>
+            <span>干扰方式 <b>{attackLabel(test.effect)}</b></span>
             <span>尺寸 <b>{input.width} × {input.height} → {test.width} × {test.height}</b></span>
             {test.effect.type === 'crop' && <span>保留面积 <b>{(test.width * test.height / input.width / input.height * 100).toFixed(1)}%</b></span>}
           </div>}
@@ -277,14 +281,22 @@ function Lab() {
           <div className="options">
             {Object.entries(effects).map(([type, opt]) => {
               const Icon = icons[type];
-              return <button key={type} disabled={!!busy} aria-pressed={type === effect.type}
-                onClick={() => setEffect({ type, value: opt.initial })}><Icon />{opt.name}</button>;
+              return <button key={type} disabled={!!busy} aria-pressed={!combo && type === effect.type}
+                onClick={() => { setCombo(''); setEffect({ type, value: opt.initial }); }}><Icon />{opt.name}</button>;
             })}
           </div>
-          <div className="adjust">
+          {!combo && <div className="adjust">
             <label className="line" htmlFor="level">{selected.label} <b>{effect.value}{selected.unit}</b></label>
             <input id="level" type="range" disabled={!!busy} min={selected.min} max={selected.max} value={effect.value}
               onChange={e => setEffect({ ...effect, value: +e.target.value })} />
+          </div>}
+          <div className="combos">
+            <div className="label">混合攻击</div>
+            <div className="options combo-options">
+              {Object.entries(combos).map(([id, item]) =>
+                <button key={id} disabled={!!busy} aria-pressed={combo === id}
+                  onClick={() => setCombo(id)}><Layers />{item.name}</button>)}
+            </div>
           </div>
           <button className="primary attack" disabled={!!busy || !valid} onClick={() => run('disturb')}>
             <ScanLine />{marked ? '干扰并提取' : '一键生成并测试干扰'}

@@ -40,6 +40,7 @@ export const effects = {
   rotate: { name: '旋转', label: '角度', min: -180, max: 180, initial: 23, unit: '°' },
   scale: { name: '等比缩放', label: '边长', min: 50, max: 150, initial: 85, unit: '%' },
   stretch: { name: '横向拉伸', label: '宽度', min: 50, max: 200, initial: 150, unit: '%' },
+  distort: { name: '扭曲', label: '强度', min: 8, max: 28, initial: 16, unit: '%' },
   jpeg: { name: 'JPEG 压缩', label: '质量', min: 60, max: 100, initial: 80, unit: '%' },
   light: { name: '亮度', label: '相对亮度', min: 90, max: 115, initial: 110, unit: '%' },
   mask: { name: '中心遮挡', label: '遮挡面积', min: 1, max: 90, initial: 25, unit: '%' },
@@ -54,8 +55,29 @@ export function previewBounds(before, after) {
   return { width: Math.max(before.width, after.width), height: Math.max(before.height, after.height) };
 }
 
-export function comparisonView(type) {
-  return ['crop', 'rotate', 'scale', 'stretch'].includes(type) ? 'pair' : 'wipe';
+export const combos = {
+  rotateCrop: { name: '旋转后裁剪', steps: [{ type: 'rotate', value: 15 }, { type: 'crop', value: 70 }] },
+  cropMosaic: { name: '裁剪后马赛克', steps: [{ type: 'crop', value: 60 }, { type: 'mosaic', value: 4 }] },
+  scaleRotate: { name: '缩小后旋转', steps: [{ type: 'scale', value: 72 }, { type: 'rotate', value: 12 }] },
+  rotateJpeg: { name: '旋转后压缩', steps: [{ type: 'rotate', value: 12 }, { type: 'jpeg', value: 90 }] },
+};
+
+const paired = ['crop', 'rotate', 'scale', 'stretch', 'distort'];
+
+export function attackSteps(attack) {
+  return attack.type === 'combo' ? combos[attack.id].steps : [attack];
+}
+
+export function attackLabel(attack) {
+  if (attack.type === 'combo') return combos[attack.id].name;
+  const option = effects[attack.type];
+  return `${option.name} ${attack.value}${option.unit}`;
+}
+
+export function comparisonView(attack) {
+  const type = typeof attack === 'string' ? attack : attack.type;
+  if (type === 'combo') return attackSteps(attack).some(step => paired.includes(step.type)) ? 'pair' : 'wipe';
+  return paired.includes(type) ? 'pair' : 'wipe';
 }
 
 export function geometry(width, height, type, value) {
@@ -67,6 +89,30 @@ export function geometry(width, height, type, value) {
   if (type === 'crop' || type === 'scale' || type === 'stretch') {
     return { width: Math.round(width * value / 100), height: type === 'stretch' ? height : Math.round(height * value / 100) };
   }
+  if (type === 'distort') return { width, height };
+}
+
+export function warpDistort(data, width, height, value) {
+  const output = new Uint8ClampedArray(data.length);
+  const side = Math.min(width, height);
+  const gx = value / 100, gy = value / 180;
+  for (let i = 0; i < width * height; i++) {
+    const x = i % width - width / 2 + 0.5, y = Math.floor(i / width) - height / 2 + 0.5;
+    const d = 1 + (gx * x + gy * y) / side;
+    const u = x / d + width / 2, v = y / d + height / 2, p = i * 4;
+    output[p + 3] = 255;
+    if (d <= 0.15 || u < 0 || v < 0 || u >= width - 1 || v >= height - 1) {
+      output[p] = 17; output[p + 1] = 24; output[p + 2] = 39;
+      continue;
+    }
+    const ix = Math.floor(u), iy = Math.floor(v), fx = u - ix, fy = v - iy;
+    for (let c = 0; c < 3; c++) {
+      const a = (iy * width + ix) * 4 + c, b = a + width * 4;
+      output[p + c] = (1 - fy) * ((1 - fx) * data[a] + fx * data[a + 4]) +
+        fy * ((1 - fx) * data[b] + fx * data[b + 4]);
+    }
+  }
+  return output;
 }
 
 // Each operation starts from the decoded clean PNG. Keep noise deterministic

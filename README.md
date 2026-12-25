@@ -1,6 +1,6 @@
 # blind-watermark
 
-这是 `blind-watermark` 的开发仓库。对外包为 `blind-watermark@3.1.1`，用法、容量和测试边界见英文 [`packages/blind-watermark/README.md`](packages/blind-watermark/README.md) 和中文 [`packages/blind-watermark/README.zh-CN.md`](packages/blind-watermark/README.zh-CN.md)。3.1 沿用 3.0 格式，不兼容 1.x 和 2.x。
+这是 `blind-watermark` 的开发仓库。对外包为 `blind-watermark@3.1.1`，用法、容量和测试边界见英文 [`packages/blind-watermark/README.md`](packages/blind-watermark/README.md) 和中文 [`packages/blind-watermark/README.zh-CN.md`](packages/blind-watermark/README.zh-CN.md)。面向技术、产品和业务介绍能力的文章见 [`docs/showcase.md`](docs/showcase.md)。3.1 沿用 3.0 格式，不兼容 1.x 和 2.x。
 
 ## 开发工作区
 使用 Node.js 22.12+ 和 npm 10，从仓库根目录执行：
@@ -55,7 +55,7 @@ npm run preview:pages
 - 标准 PNG 使用浏览器编码器。快速 PNG 直接封装 RGBA，不压缩数据，约每像素 4 字节，适合本地实验或延迟优先的场景。两者均无损，但标准路径多一次画布写回，半透明像素可能受预乘取整影响。
 - 生成耗时从点击算到主线程收到可下载的 PNG Blob，不含事先选择图片、预览渲染和随后回读。Worker 分别统计初始化、解码绘制、像素读写、水印计算、PNG 编码。画质按原图与实际 PNG 回读的 RGB 计算，像素改动指任一 RGB 通道不同的像素比例，不代表抗干扰能力。
 - 干扰从同一份水印 PNG 独立生成。几何变形默认同尺度并排显示，裁剪会框出保留区域；像素类干扰默认拖动分隔线对比。可切回原图、水印图或干扰图。预览、下载、盲读使用同一个干扰文件，即使提取失败也能下载。JPEG 使用浏览器编码器，透明处垫白。浏览器 Canvas 预乘 Alpha 可能损失透明区域的 RGB，与服务端结果不一定逐像素一致。
-- 「仅提取」读取所选输入图，不会先写入。文本用 UTF-8。裁剪、旋转、等比缩放和横向拉伸只用于生成干扰图，读取端不会收到干扰参数。
+- 「仅提取」读取所选输入图，不会先写入。文本用 UTF-8。裁剪、旋转、等比缩放、横向拉伸、扭曲和混合攻击只用于生成干扰图，读取端不会收到干扰参数。
 
 ## WASM 构建
 `npm start`、`npm test`、`npm run build` 都会先构建核心和对外包。修改 `packages/core/src` 后可单独运行 `npm run build:core`。`tsc` 和 AssemblyScript `asc` 共享 `src/chroma-kernel.ts` 的写入和分块投票。纠错、定位和几何重采样由两种引擎共用的 JS 实现。实验室通过 Vite 资源 URL 加载，对外包把 `watermark.wasm` 放在自己的 `dist/` 里。

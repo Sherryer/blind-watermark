@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adjust, comparisonView, decode, effects, encode, errors, geometry, previewBounds, quality } from '../src/experiment.js';
+import { adjust, attackLabel, attackSteps, comparisonView, decode, effects, encode, errors, geometry, previewBounds, quality, warpDistort } from '../src/experiment.js';
 
 test('preview uses the same scale and the actual output dimensions, not a second resize', () => {
   const before = { width: 1014, height: 566 };
@@ -23,6 +23,22 @@ test('geometry controls keep the full rotated frame and distinguish stretching f
   assert.deepEqual(geometry(640, 480, 'scale', 75), { width: 480, height: 360 });
   assert.deepEqual(geometry(511, 513, 'crop', 60), { width: 307, height: 308 });
   assert.equal(geometry(640, 480, 'jpeg', 90), undefined);
+  assert.deepEqual(geometry(640, 480, 'distort', 16), { width: 640, height: 480 });
+  assert.equal(comparisonView({ type: 'combo', id: 'rotateCrop' }), 'pair');
+  assert.equal(attackLabel({ type: 'combo', id: 'cropMosaic' }), '裁剪后马赛克');
+  assert.deepEqual(attackSteps({ type: 'combo', id: 'scaleRotate' }), [
+    { type: 'scale', value: 72 }, { type: 'rotate', value: 12 },
+  ]);
+});
+
+test('distort keeps dimensions and paints uncovered corners', () => {
+  const width = 8, height = 6;
+  const data = new Uint8ClampedArray(width * height * 4).fill(180);
+  for (let i = 3; i < data.length; i += 4) data[i] = 255;
+  const warped = warpDistort(data, width, height, 28);
+  assert.equal(warped.length, data.length);
+  assert.equal(warped[3], 255);
+  assert.notDeepEqual([...warped.slice(0, 3)], [180, 180, 180]);
 });
 
 test('UTF-8 payload uses byte length and MSB-first ordering', () => {
