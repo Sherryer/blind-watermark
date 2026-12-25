@@ -1,26 +1,28 @@
-# 盲水印
+# blind-watermark
 
-把订单号、用户 ID 这类短标识写进图片。写完后看起来仍是原图；之后只拿到这张图，也能把标识读回来。
+[English](https://github.com/Sherryer/blind-watermark/blob/master/packages/blind-watermark/README.md) · [简体中文](https://github.com/Sherryer/blind-watermark/blob/master/packages/blind-watermark/README.zh-CN.md)
 
-[在线试一下](https://sherryer.github.io/blind-watermark/) · 图片只在你的浏览器里处理
+Hide a short ID, such as an order number or user ID, inside an image. The marked image still looks like the original. Later, you can read the ID back from the received image alone.
 
-![图片被裁掉一圈后，仍读出原来的文字](https://raw.githubusercontent.com/Sherryer/blind-watermark/master/docs/lab-crop.png)
+[Try it online](https://sherryer.github.io/blind-watermark/) · Images stay in your browser
 
-左边是写入后的图，右边只留下中间一块。文字仍然完整读出：`Sherry Watermark`。
+![After a 60% crop, the hidden text is still recovered](https://raw.githubusercontent.com/Sherryer/blind-watermark/master/docs/lab-crop.png)
 
-## 适合这些场景
+The left side is the marked image. The right side keeps only the center. The text is still recovered in full: `Sherry Watermark`.
 
-- 发出去的图，事后还能对上是哪一单、哪一个用户
-- 对方裁剪、旋转、缩放后再传回来，仍有机会读出标识
-- 网页和 Node 服务都能接入，写入用 `embed`，读取用 `extract`
+## When to use it
 
-## 三步接入
+- Match a distributed image back to an order, a user, or a file ID
+- Read the ID again after the image has been cropped, rotated, or scaled
+- Use the same `embed` and `extract` calls in the browser and in Node.js
+
+## Get started
 
 ```sh
 npm install blind-watermark
 ```
 
-在 Node 里还需要：
+Node.js also needs:
 
 ```sh
 npm install sharp
@@ -33,15 +35,15 @@ const marked = await embed(image, 'ORDER-1024');
 const result = await extract(marked);
 ```
 
-浏览器里，`image` 可以是用户选中的文件，`marked` 是 PNG，`result` 是字节，用 `new TextDecoder().decode(result)` 转成文字。
+In the browser, `image` can be a file chosen by the user. `marked` is a PNG `Blob`. Decode `result` with `new TextDecoder().decode(result)`.
 
-Node 里，`image` 可以是文件路径或 Buffer，`result.toString('utf8')` 就是写入的文字。
+In Node.js, `image` can be a file path or a Buffer. `result.toString('utf8')` is the text you wrote.
 
-没有读到完整水印时，`extract` 会报错。
+If a complete watermark cannot be read, `extract` throws.
 
-## 可选：用口令遮挡原文
+## Optional: hide the text with a short password
 
-不想让人直接读到订单号？从 3.1 起，写入和读取时可以传入同一个口令：
+From 3.1, pass the same password when writing and reading:
 
 ```js
 const options = { password: 'Ab1234' };
@@ -49,61 +51,61 @@ const marked = await embed(image, 'ORDER-1024', options);
 const result = await extract(marked, options);
 ```
 
-口令用 4–8 位英文字母或数字，区分大小写，不占水印容量。不使用时省略 `password`。浏览器使用口令需要 HTTPS 或 localhost。
+Use 4–8 letters or digits. The password is case-sensitive and does not use watermark capacity. Omit `password` when you do not need it. In the browser, a password requires HTTPS or localhost.
 
-**混淆不是加密。** 漏填或填错口令仍会读出字节，程序无法判断口令是否正确。敏感内容请先自行加密。
+**This is obfuscation, not encryption.** A missing or wrong password still returns bytes, and the library cannot tell whether the password was correct. Encrypt sensitive content yourself before writing it.
 
-## 图片被处理后
+## After the image is changed
 
-读取只需要当前这张图。不用原图，也不用告诉它图片被裁过、转过或缩过。
+Reading needs only the current image. You do not need the original, the original size, or the transform that was applied.
 
-我们用多张图写入较长内容后直接读取，结果是：
+On a set of test images written with a longer payload and then read blindly:
 
-- 裁到只剩大约四分之一画面：都能读回
-- 旋转、缩放、拉伸：大多数能读回
-- 轻微透视变形：多数能读回
-- 裁剪后再做较强的 JPEG 压缩：经常失败
+- Cropped to about one quarter of the area: all recovered
+- Rotated, scaled, or stretched: most recovered
+- Mild perspective: most recovered
+- Cropped, then compressed as stronger JPEG: often fails
 
-请尽量保存彩色 PNG。标识越短越稳，建议 16 字节以内，例如一个订单号。
+Keep a color PNG when you can. Shorter IDs are more reliable; 16 bytes or less, such as an order number, is a good default.
 
-这些是软件测试结果。手机拍屏、重度压缩、转成灰度，都可能读不出来。
+These are software tests. Phone photos of a screen, heavy compression, and conversion to grayscale can all make reading fail.
 
-## 能写多长
+## How much can you write?
 
-看图片短边：
+Capacity depends on the shorter side of the image:
 
-- 小于 128 像素：写不进去
-- 128 到 255 像素：最多 16 字节
-- 256 像素及以上：最多 64 字节
+- Under 128 pixels: cannot write
+- 128–255 pixels: up to 16 bytes
+- 256 pixels and above: up to 64 bytes
 
-16 字节大约是 16 个英文字母，或 5 个汉字。图更大时，同一段内容会重复写入，方便裁剪后读取。
+16 bytes is about 16 ASCII characters, or 5 common Chinese characters. A larger image repeats the same content so a crop still has a chance to recover it.
 
-需要在写入前检查长度时：
+To check the limit before writing:
 
 ```js
 import { capacity } from 'blind-watermark';
 
-capacity(512, 512) / 8; // 最多 64 字节
+capacity(512, 512) / 8; // 64 bytes
 ```
 
-## 速度
+## Speed
 
-普通尺寸很快。下面只计算写入和读取本身：
+Ordinary sizes are fast. These numbers cover writing and reading only:
 
-- 512×512：大约 2 毫秒写入，1 毫秒读取
-- 1920×1080：大约 12 毫秒写入，3 毫秒读取
+- 512×512: about 2 ms to write, 1 ms to read
+- 1920×1080: about 12 ms to write, 3 ms to read
 
-实际耗时还会加上打开图片和保存 PNG 的时间。图片被裁剪、旋转后再读取，会多花一些校正时间。
+Real time also includes opening the image and saving the PNG. Reading a cropped or rotated image takes extra time to realign it.
 
-## 使用前知道这几件事
+## Before you use it
 
-- 请保留颜色。转成黑白后，标识会消失。
-- 水印不能单独证明图片归属，重要标识请和业务记录核对。
-- 3.1 沿用 3.0 水印格式，旧图无需重写。1.x 或 2.x 的图片请用写入时的版本读取。
+- Keep the color. Converting to grayscale removes the mark.
+- A successful read does not prove who owns the image. Check important IDs against your own records.
+- 3.1 uses the 3.0 watermark format, so existing 3.0 images do not need to be rewritten. Read 1.x or 2.x images with the version that wrote them.
 
-## 环境
+## Requirements
 
-- Node.js 22 及以上
-- 支持现代图片接口的浏览器
+- Node.js 22 or later
+- A modern browser with current image APIs
 
-默认配置已经够用。如果打包工具加载不了 WASM，写入和读取时传入 `{ engine: 'js' }` 即可。
+The defaults are enough for normal use. If your bundler cannot load WASM, pass `{ engine: 'js' }` when writing and reading.

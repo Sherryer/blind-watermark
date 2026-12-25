@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1
+
+- 对外 README 改为英文，并新增中文 `README.zh-CN.md`。算法、口令和水印格式与 3.1.0 相同。
+
 ## 3.1.0
 
 - Node 和浏览器的 `embed` / `extract` 新增可选 `password`，接受 4–8 位英文字母或数字，区分大小写。浏览器使用口令需要 Web Crypto。

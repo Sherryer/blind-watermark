@@ -1,6 +1,6 @@
 {
   "name": "blind-watermark",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -49,6 +49,7 @@
   "files": [
     "dist",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "CHANGELOG.md"
   ],

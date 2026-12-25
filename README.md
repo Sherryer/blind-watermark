@@ -1,6 +1,6 @@
 # blind-watermark
 
-这是 `blind-watermark` 的开发仓库。对外包为 `blind-watermark@3.1.0`，用法、容量和测试边界见 [`packages/blind-watermark/README.md`](packages/blind-watermark/README.md)。3.1 沿用 3.0 格式，不兼容 1.x 和 2.x。
+这是 `blind-watermark` 的开发仓库。对外包为 `blind-watermark@3.1.1`，用法、容量和测试边界见英文 [`packages/blind-watermark/README.md`](packages/blind-watermark/README.md) 和中文 [`packages/blind-watermark/README.zh-CN.md`](packages/blind-watermark/README.zh-CN.md)。3.1 沿用 3.0 格式，不兼容 1.x 和 2.x。
 
 ## 开发工作区
 使用 Node.js 22.12+ 和 npm 10，从仓库根目录执行：

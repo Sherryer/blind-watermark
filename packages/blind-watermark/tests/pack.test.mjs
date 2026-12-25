@@ -14,6 +14,7 @@ test('npm pack includes only the published runtime files', async () => {
     'CHANGELOG.md',
     'LICENSE',
     'README.md',
+    'README.zh-CN.md',
     'dist/browser.d.ts',
     'dist/browser.js',
     'dist/node.d.ts',
